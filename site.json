@@ -1,0 +1,81 @@
+{
+  "_readme": "Single source of truth for the website. Edit values here, then run: node build.js",
+
+  "siteUrl": "https://www.walakuluprints.lk",
+  "language": "en",
+
+  "business": {
+    "name": "Walakulu Prints",
+    "tagline": "24/7 document printing in Maharagama",
+    "street": "114/2, Janatha Mawatha",
+    "area": "Navinna",
+    "city": "Maharagama",
+    "postalCode": "10280",
+    "region": "Western Province",
+    "country": "LK",
+    "countryName": "Sri Lanka",
+    "mapUrl": "https://maps.app.goo.gl/KHW4fbjtGYN9FzYy6",
+    "mapEmbedQuery": "Walakulu Prints, 114/2 Janatha Mawatha, Navinna, Maharagama, Sri Lanka"
+  },
+
+  "contact": {
+    "whatsapp": "https://wa.me/94775489485",
+    "whatsappMessage": "Hi Walakulu Prints! I'd like to print some documents.",
+    "phone": "0775489485",
+    "phoneDisplay": "077 548 9485",
+    "phoneIntl": "+94775489485"
+  },
+
+  "pricing": {
+    "currency": "LKR",
+    "note": "Prices are per printed side. Double-sided page = 2 sides.",
+    "items": [
+      { "id": "bw",    "name": "Black & White", "size": "A4", "price": 5,  "unit": "per side", "description": "Crisp text for notes, assignments, forms and reports." },
+      { "id": "color", "name": "Colour",        "size": "A4", "price": 15, "unit": "per side", "description": "Vivid colour for slides, charts, photos and posters." }
+    ]
+  },
+
+  "availability": {
+    "headline": "365 days · 24×7",
+    "detail": "Open every day of the year, day and night — weekends and public holidays included.",
+    "emergency": "Emergency prints are welcome, with no additional fee."
+  },
+
+  "quality": {
+    "paper": "80GSM",
+    "paperDetail": "Smooth, bright 80GSM A4 paper — the standard for offices, schools and universities.",
+    "printer": "Epson L130",
+    "printerDetail": "Epson L130 ink-tank printing for sharp text and consistent colour, page after page."
+  },
+
+  "steps": [
+    { "title": "WhatsApp your documents", "text": "Send your PDF, Word file or images to our WhatsApp, with how many copies and B/W or colour." },
+    { "title": "Get your final bill",     "text": "We check your files and send you the exact total — no hidden charges." },
+    { "title": "Make a bank transfer",    "text": "Transfer the amount and share the payment slip on WhatsApp." },
+    { "title": "Pickup or delivery",      "text": "Collect from Navinna, Maharagama or have it delivered — whichever you prefer." }
+  ],
+
+  "delivery": [
+    { "name": "Self pickup",                 "badge": "Free",           "text": "Collect your prints from our place in Navinna, Maharagama — any time, day or night." },
+    { "name": "PickMe Flash / Uber Parcel",  "badge": "Ideal for Colombo", "text": "Fast same-day parcel delivery across Colombo and suburbs." },
+    { "name": "Fardar Express",              "badge": "Ideal for all island", "text": "Courier delivery to any town in Sri Lanka." }
+  ],
+
+  "faq": [
+    { "q": "How much does printing cost at Walakulu Prints?", "a": "Black & white A4 printing is LKR 5 per side and colour A4 printing is LKR 15 per side. A double-sided page counts as two sides." },
+    { "q": "Are you open at night, on weekends and on holidays?", "a": "Yes. We are open 365 days a year, 24 hours a day, 7 days a week — including weekends and public holidays." },
+    { "q": "Do you charge extra for urgent or emergency prints?", "a": "No. Emergency prints are welcome at any hour with no additional fee." },
+    { "q": "How do I send my documents for printing?", "a": "WhatsApp your files to 077 548 9485. PDF works best, but Word documents and images are fine too. Tell us the number of copies and whether you want black & white or colour." },
+    { "q": "How do I pay?", "a": "After we send you the final bill on WhatsApp, make a bank transfer and share the payment slip. We start printing as soon as payment is confirmed." },
+    { "q": "Do you deliver printouts?", "a": "Yes. Choose self pickup, PickMe Flash or Uber Parcel (ideal for Colombo), or Fardar Express (ideal for all island delivery)." },
+    { "q": "What paper and printer do you use?", "a": "We print on 80GSM A4 paper using an Epson L130 ink-tank printer." },
+    { "q": "Where is Walakulu Prints located?", "a": "114/2, Janatha Mawatha, Navinna, Maharagama, Sri Lanka. Use the Get directions button to open us in Google Maps." }
+  ],
+
+  "seo": {
+    "title": "Walakulu Prints | 24/7 Printing in Maharagama & Navinna — B/W LKR 5, Colour LKR 15",
+    "description": "Open 24/7, 365 days. WhatsApp your documents and get A4 prints in Maharagama, Navinna — B/W LKR 5 & colour LKR 15 per side. Emergency prints with no extra fee. Pickup, PickMe, Uber or island-wide delivery.",
+    "keywords": "printing Maharagama, print shop Navinna, 24 hour printing Sri Lanka, document printing Colombo, A4 printing price Sri Lanka, colour printing Maharagama, WhatsApp printing, assignment printing, emergency printing",
+    "areaServed": ["Maharagama", "Navinna", "Nugegoda", "Kottawa", "Pannipitiya", "Boralesgamuwa", "Colombo", "Sri Lanka"]
+  }
+}
