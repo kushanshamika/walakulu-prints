@@ -1,7 +1,7 @@
 {
   "_readme": "Single source of truth for the website. Edit values here, then run: node build.js",
 
-  "siteUrl": "https://www.walakuluprints.lk",
+  "siteUrl": "https://walakuluprints.utils.lk/",
   "language": "en",
 
   "business": {
