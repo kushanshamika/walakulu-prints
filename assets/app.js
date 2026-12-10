@@ -4,8 +4,22 @@
   var $ = function (id) { return document.getElementById(id); };
   var num = function (el, min) { var v = parseInt(el.value, 10); return isNaN(v) || v < min ? min : v; };
 
+  /* Order source tracking: a link like ?src=gbp adds "(Found you on Google Maps)" to every WhatsApp message. */
+  var src = '';
+  try {
+    src = (new URLSearchParams(location.search).get(S.srcParam || 'src') || '').toLowerCase();
+    if (src) sessionStorage.setItem('wp_src', src); else src = sessionStorage.getItem('wp_src') || '';
+  } catch (e) {}
+  function tag(msg) {
+    var where = S.sources && Object.prototype.hasOwnProperty.call(S.sources, src) ? S.sources[src] : '';
+    return where ? msg + '\n(Found you on ' + where + ')' : msg;
+  }
   function waLink(msg) {
-    return S.whatsapp + (S.whatsapp.indexOf('?') > -1 ? '&' : '?') + 'text=' + encodeURIComponent(msg);
+    return S.whatsapp + (S.whatsapp.indexOf('?') > -1 ? '&' : '?') + 'text=' + encodeURIComponent(tag(msg));
+  }
+  function setWaLinks() {
+    if (!S.waMessage) return;
+    document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = waLink(S.waMessage); });
   }
 
   function calc() {
@@ -30,6 +44,7 @@
     calc();
   });
   ['c-bw', 'c-col', 'c-copies'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('input', calc); });
+  if (src) setWaLinks();
   if ($('calc')) calc();
 
   /* Live sync: if site.json was edited without rebuilding, pick up new prices/contacts. */
@@ -39,6 +54,8 @@
       S.currency = d.pricing.currency;
       d.pricing.items.forEach(function (i) { S.prices[i.id] = i.price; });
       S.whatsapp = d.contact.whatsapp;
+      S.waMessage = d.contact.whatsappMessage;
+      if (d.tracking && d.tracking.sources) S.sources = d.tracking.sources;
       var map = { 'contact.phoneDisplay': d.contact.phoneDisplay };
       d.pricing.items.forEach(function (i) { map['price.' + i.id] = i.price; });
       document.querySelectorAll('[data-bind]').forEach(function (el) {
@@ -46,7 +63,7 @@
         if (map[k] != null) el.textContent = map[k];
       });
       document.querySelectorAll('[data-tel]').forEach(function (a) { a.href = 'tel:' + d.contact.phoneIntl; });
-      document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = waLink(d.contact.whatsappMessage); });
+      setWaLinks();
       if ($('calc')) calc();
     }).catch(function () {});
   }

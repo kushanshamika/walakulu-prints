@@ -26,6 +26,19 @@
     "phoneIntl": "+94775489485"
   },
 
+  "tracking": {
+    "_readme": "Add ?src=CODE to links you share (e.g. walakuluprints.utils.lk/?src=gbp). WhatsApp messages from the site then end with (Found you on ...), so you can see where each order came from.",
+    "param": "src",
+    "sources": {
+      "gbp": "Google Maps",
+      "fb": "your Facebook Page",
+      "fbg": "a Facebook group",
+      "wa": "WhatsApp Status",
+      "ig": "Instagram",
+      "qr": "a printed QR code"
+    }
+  },
+
   "pricing": {
     "currency": "LKR",
     "note": "Prices are per printed side. Double-sided page = 2 sides.",

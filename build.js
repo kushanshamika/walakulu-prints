@@ -411,7 +411,7 @@ const html = `<!DOCTYPE html>
 
 <a class="fab" href="${esc(waLink())}" target="_blank" rel="noopener" aria-label="Chat with ${esc(B.name)} on WhatsApp" data-wa>${icon.wa}</a>
 
-<script>window.SITE=${JSON.stringify({ currency: P.currency, prices: Object.fromEntries(P.items.map((i) => [i.id, i.price])), whatsapp: C.whatsapp, name: B.name }).replace(/</g, '\\u003c')};</script>
+<script>window.SITE=${JSON.stringify({ currency: P.currency, prices: Object.fromEntries(P.items.map((i) => [i.id, i.price])), whatsapp: C.whatsapp, waMessage: C.whatsappMessage, name: B.name, srcParam: (S.tracking && S.tracking.param) || 'src', sources: (S.tracking && S.tracking.sources) || {} }).replace(/</g, '\\u003c')};</script>
 <script src="assets/app.js" defer></script>
 </body>
 </html>
