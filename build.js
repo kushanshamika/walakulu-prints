@@ -54,7 +54,8 @@ const jsonLd = {
         addressCountry: B.country,
       },
       hasMap: B.mapUrl,
-      sameAs: [B.mapUrl],
+      sameAs: [B.mapUrl, ...(S.seo.sameAs || [])],
+      ...(S.seo.geo ? { geo: { '@type': 'GeoCoordinates', latitude: S.seo.geo.latitude, longitude: S.seo.geo.longitude } } : {}),
       areaServed: S.seo.areaServed.map((n) => ({ '@type': 'Place', name: n })),
       openingHoursSpecification: [{
         '@type': 'OpeningHoursSpecification',
@@ -192,7 +193,7 @@ const html = `<!DOCTYPE html>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Open now · ${esc(S.availability.headline)}</p>
-        <h1>24/7 printing in <span class="mark">${esc(B.city)}</span>, delivered your way.</h1>
+        <h1>24/7 printing in ${esc(B.area)}, <span class="mark">${esc(B.city)}</span>, delivered your way.</h1>
         <p class="lede">WhatsApp your documents, pay by bank transfer and pick up in ${esc(B.area)} — or get them delivered anywhere in ${esc(B.countryName)}. ${esc(S.availability.emergency)}</p>
         <div class="cta-row">
           <a class="btn btn-dark btn-lg" href="${esc(waLink())}" target="_blank" rel="noopener" data-wa>${icon.wa}<span>Send documents on WhatsApp</span></a>
@@ -235,7 +236,7 @@ const html = `<!DOCTYPE html>
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">Prices</p>
-        <h2 id="prices-h">Simple A4 printing prices</h2>
+        <h2 id="prices-h">A4 printing prices in ${esc(B.city)}</h2>
         <p>${esc(P.note)} Same price at 3 pm or 3 am.</p>
       </div>
       <div class="price-grid">
@@ -341,7 +342,7 @@ const html = `<!DOCTYPE html>
     <div class="wrap loc-grid">
       <div>
         <p class="kicker">Location</p>
-        <h2 id="loc-h">Find us in ${esc(B.area)}, ${esc(B.city)}</h2>
+        <h2 id="loc-h">Print shop in ${esc(B.area)}, ${esc(B.city)}</h2>
         <address class="nap">
           <strong>${esc(B.name)}</strong><br>
           ${esc(B.street)},<br>${esc(B.area)}, ${esc(B.city)}<br>${esc(B.countryName)}
