@@ -22,6 +22,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 const waLink = (msg = C.whatsappMessage) =>
   `${C.whatsapp}${C.whatsapp.includes('?') ? '&' : '?'}text=${encodeURIComponent(msg)}`;
+const orderLink = waLink(C.orderMessage || C.whatsappMessage);
 const fullAddress = `${B.street}, ${B.area}, ${B.city}`;
 const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(B.mapEmbedQuery)}&z=16&output=embed`;
 const price = (id) => P.items.find((i) => i.id === id);
@@ -115,6 +116,7 @@ const icon = {
   store: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>',
   bike: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="17.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 6h2l3 11.5M5.5 17.5 9 10h7l-4 7.5h-6.5M12 6h3"/></svg>',
   truck: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M1 4h14v12H1zM15 9h4l4 4v3h-8z"/><circle cx="5.5" cy="18.5" r="2.5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="18.5" r="2.5" fill="#fff" stroke="currentColor" stroke-width="2"/></svg>',
+  fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07Z"/></svg>',
   arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>',
 };
 const deliveryIcons = [icon.store, icon.bike, icon.truck];
@@ -347,6 +349,7 @@ const html = `<!DOCTYPE html>
         <ul class="contact-list">
           <li>${icon.phone}<a href="tel:${esc(C.phoneIntl)}" data-tel><span data-bind="contact.phoneDisplay">${esc(C.phoneDisplay)}</span></a></li>
           <li>${icon.wa}<a href="${esc(waLink())}" target="_blank" rel="noopener" data-wa>Chat on WhatsApp</a></li>
+          ${C.facebook ? `<li>${icon.fb}<a href="${esc(C.facebook)}" target="_blank" rel="noopener">Facebook: ${esc(C.facebookDisplay || 'our Page')}</a></li>` : ''}
           <li>${icon.clock}<span>Open 24 hours · 7 days · 365 days</span></li>
         </ul>
         <a class="btn btn-dark" href="${esc(B.mapUrl)}" target="_blank" rel="noopener">${icon.pin}<span>Get directions</span></a>
@@ -397,7 +400,8 @@ const html = `<!DOCTYPE html>
     <div>
       <h2 class="foot-h">Contact</h2>
       <p><a href="tel:${esc(C.phoneIntl)}" data-tel><span data-bind="contact.phoneDisplay">${esc(C.phoneDisplay)}</span></a><br>
-      <a href="${esc(waLink())}" target="_blank" rel="noopener" data-wa>WhatsApp</a></p>
+      <a href="${esc(waLink())}" target="_blank" rel="noopener" data-wa>WhatsApp</a>${C.facebook ? `<br>
+      <a href="${esc(C.facebook)}" target="_blank" rel="noopener">Facebook</a>` : ''}</p>
     </div>
     <div>
       <h2 class="foot-h">Hours</h2>
@@ -409,9 +413,9 @@ const html = `<!DOCTYPE html>
   </div>
 </footer>
 
-<a class="fab" href="${esc(waLink())}" target="_blank" rel="noopener" aria-label="Chat with ${esc(B.name)} on WhatsApp" data-wa>${icon.wa}</a>
+<a class="fab" href="${esc(orderLink)}" target="_blank" rel="noopener" data-wa-order>${icon.wa}<span class="fab-label">Order prints on WhatsApp</span></a>
 
-<script>window.SITE=${JSON.stringify({ currency: P.currency, prices: Object.fromEntries(P.items.map((i) => [i.id, i.price])), whatsapp: C.whatsapp, waMessage: C.whatsappMessage, name: B.name, srcParam: (S.tracking && S.tracking.param) || 'src', sources: (S.tracking && S.tracking.sources) || {} }).replace(/</g, '\\u003c')};</script>
+<script>window.SITE=${JSON.stringify({ currency: P.currency, prices: Object.fromEntries(P.items.map((i) => [i.id, i.price])), whatsapp: C.whatsapp, waMessage: C.whatsappMessage, orderMessage: C.orderMessage || C.whatsappMessage, name: B.name, srcParam: (S.tracking && S.tracking.param) || 'src', sources: (S.tracking && S.tracking.sources) || {} }).replace(/</g, '\\u003c')};</script>
 <script src="assets/app.js" defer></script>
 </body>
 </html>

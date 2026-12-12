@@ -18,8 +18,10 @@
     return S.whatsapp + (S.whatsapp.indexOf('?') > -1 ? '&' : '?') + 'text=' + encodeURIComponent(tag(msg));
   }
   function setWaLinks() {
-    if (!S.waMessage) return;
-    document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = waLink(S.waMessage); });
+    if (S.waMessage) document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = waLink(S.waMessage); });
+    /* The sticky order button opens WhatsApp with a ready-to-fill order template. */
+    var order = S.orderMessage || S.waMessage;
+    if (order) document.querySelectorAll('[data-wa-order]').forEach(function (a) { a.href = waLink(order); });
   }
 
   function calc() {
@@ -55,6 +57,7 @@
       d.pricing.items.forEach(function (i) { S.prices[i.id] = i.price; });
       S.whatsapp = d.contact.whatsapp;
       S.waMessage = d.contact.whatsappMessage;
+      S.orderMessage = d.contact.orderMessage || d.contact.whatsappMessage;
       if (d.tracking && d.tracking.sources) S.sources = d.tracking.sources;
       var map = { 'contact.phoneDisplay': d.contact.phoneDisplay };
       d.pricing.items.forEach(function (i) { map['price.' + i.id] = i.price; });

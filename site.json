@@ -21,9 +21,12 @@
   "contact": {
     "whatsapp": "https://wa.me/94775489485",
     "whatsappMessage": "Hi Walakulu Prints! I'd like to print some documents.",
+    "orderMessage": "Hi Walakulu Prints! I'd like to order prints.\n• Files: sending them now\n• Copies: \n• B/W or colour: \n• Pickup or delivery: ",
     "phone": "0775489485",
     "phoneDisplay": "077 548 9485",
-    "phoneIntl": "+94775489485"
+    "phoneIntl": "+94775489485",
+    "facebook": "https://www.facebook.com/walakulu.prints",
+    "facebookDisplay": "walakulu.prints"
   },
 
   "tracking": {
