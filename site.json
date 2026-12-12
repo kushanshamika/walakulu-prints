@@ -82,13 +82,17 @@
     { "q": "How do I pay?", "a": "After we send you the final bill on WhatsApp, make a bank transfer and share the payment slip. We start printing as soon as payment is confirmed." },
     { "q": "Do you deliver printouts?", "a": "Yes. Choose self pickup, PickMe Flash or Uber Parcel (ideal for Colombo), or Fardar Express (ideal for all island delivery)." },
     { "q": "What paper and printer do you use?", "a": "We print on 80GSM A4 paper using an Epson L130 ink-tank printer." },
-    { "q": "Where is Walakulu Prints located?", "a": "114/2, Janatha Mawatha, Navinna, Maharagama, Sri Lanka. Use the Get directions button to open us in Google Maps." }
+    { "q": "Where is Walakulu Prints located?", "a": "114/2, Janatha Mawatha, Navinna, Maharagama, Sri Lanka. Use the Get directions button to open us in Google Maps." },
+    { "q": "Can I print my CV, assignment or job application form?", "a": "Yes. WhatsApp the file (PDF or Word works best) to 077 548 9485 with the number of copies and B/W or colour. A4 B/W is LKR 5 a side and colour is LKR 15 a side. Collect it in Navinna or get it delivered." },
+    { "q": "I live in Nugegoda, Kottawa or Pannipitiya. Can I still order?", "a": "Yes. Send your files on WhatsApp from anywhere. Pick up free in Navinna, Maharagama, use PickMe Flash or Uber Parcel within Colombo and the suburbs, or choose Fardar Express courier for anywhere in Sri Lanka." }
   ],
 
   "seo": {
-    "title": "Walakulu Prints | 24/7 Printing in Maharagama & Navinna — B/W LKR 5, Colour LKR 15",
-    "description": "Open 24/7, 365 days. WhatsApp your documents and get A4 prints in Maharagama, Navinna — B/W LKR 5 & colour LKR 15 per side. Emergency prints with no extra fee. Pickup, PickMe, Uber or island-wide delivery.",
+    "title": "24 Hour Printing in Maharagama & Navinna | Walakulu Prints",
+    "description": "Print shop in Navinna, Maharagama, open 24/7. WhatsApp your CV, assignment or notes: A4 B/W LKR 5, colour LKR 15 a side. Free pickup or Colombo delivery.",
     "keywords": "printing Maharagama, print shop Navinna, 24 hour printing Sri Lanka, document printing Colombo, A4 printing price Sri Lanka, colour printing Maharagama, WhatsApp printing, assignment printing, emergency printing",
+    "geo": { "latitude": 6.8574063, "longitude": 79.9215247 },
+    "sameAs": ["https://www.facebook.com/walakulu.prints"],
     "areaServed": ["Maharagama", "Navinna", "Nugegoda", "Kottawa", "Pannipitiya", "Boralesgamuwa", "Colombo", "Sri Lanka"]
   }
 }
