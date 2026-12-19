@@ -90,7 +90,119 @@
     { "q": "I live in Nugegoda, Kottawa or Pannipitiya. Can I still order?", "a": "Yes. Send your files on WhatsApp from anywhere. Pick up free in Navinna, Maharagama, use PickMe Flash or Uber Parcel within Colombo and the suburbs, or choose Fardar Express courier for anywhere in Sri Lanka." }
   ],
 
+  "pages": {
+    "_readme": "Local landing pages. Each item becomes /<slug>/index.html and a sitemap entry. In text, {phone}, {bw}, {color} and {address} are filled in from the values above, and {total:20bw+1color} becomes the price of 20 B/W sides plus 1 colour side, so prices stay right if they change.",
+    "items": [
+      {
+        "slug": "printouts-maharagama",
+        "updated": "2026-12-19",
+        "nav": "Printouts in Maharagama",
+        "title": "Printouts in Maharagama, Open 24 Hours | Walakulu Prints",
+        "description": "Need printouts in Maharagama? WhatsApp your file to our 24/7 print shop in Navinna. A4 B/W LKR 5, colour LKR 15 a side, ready within 1 hour. Free pickup.",
+        "serviceName": "Printouts in Maharagama",
+        "areaServed": ["Maharagama", "Navinna", "Pannipitiya", "Kottawa"],
+        "kicker": "Printouts in Maharagama",
+        "h1": "Printouts in Maharagama, any hour of the day or night",
+        "lede": "Walakulu Prints is a 24-hour print shop in Navinna, Maharagama. WhatsApp your PDF, Word file or photos, and your printouts are ready within 1 hour, even at midnight.",
+        "localLine": "මහරගම printout ගන්න ඕනෙද? ඔබේ file එක WhatsApp කරන්න. පැය 24 ම, දවස් 365 ම විවෘතයි.",
+        "sections": [
+          {
+            "h2": "Printouts for everyday jobs in Maharagama",
+            "p": [
+              "Students print notes, tutes and past papers. Job seekers print CVs and application forms. Small offices print letters, invoices and reports, and parents print holiday homework and worksheets.",
+              "Whatever the job, the price is the same: {bw} for a black and white A4 side and {color} for a colour A4 side. There is no extra fee for urgent or late-night printouts."
+            ]
+          },
+          {
+            "h2": "Print shop in Maharagama: pickup and delivery",
+            "p": [
+              "Our print shop is at {address}. Pickup is free, at any time of the day or night.",
+              "Can't come over? Have your printouts sent by PickMe Flash or Uber Parcel within Colombo and the suburbs, or by Fardar Express courier to anywhere in Sri Lanka. The customer pays the delivery fee, which depends on the service and distance."
+            ]
+          }
+        ],
+        "faq": [
+          { "q": "Where can I get printouts in Maharagama at night?", "a": "At Walakulu Prints in Navinna, Maharagama. We are open 24 hours a day, 365 days a year. WhatsApp your file to {phone} at any hour and it is ready within 1 hour." },
+          { "q": "How much is a printout in Maharagama?", "a": "A black and white A4 side is {bw} and a colour A4 side is {color}. A double-sided page counts as two sides. For example, 20 black and white sides cost {total:20bw}." },
+          { "q": "Do I need to come to the shop to order printouts?", "a": "No. Send your files on WhatsApp, and we reply with the final bill. Pay by bank transfer, share the slip, then pick up free in Navinna or choose delivery." },
+          { "q": "Can I send files for printing from my phone?", "a": "Yes. Forward the PDF, Word file or photos straight from WhatsApp on your phone, with the number of copies and whether you want black and white or colour." }
+        ]
+      },
+      {
+        "slug": "printouts-nugegoda",
+        "updated": "2026-12-19",
+        "nav": "Printouts for Nugegoda",
+        "title": "Printouts in Nugegoda | 24/7 Print Shop | Walakulu Prints",
+        "description": "Printouts for Nugegoda from our 24/7 print shop in nearby Navinna. WhatsApp your file: A4 B/W LKR 5, colour LKR 15 a side. Pickup or PickMe delivery.",
+        "serviceName": "Printouts for Nugegoda",
+        "areaServed": ["Nugegoda", "Gangodawila", "Delkanda", "Pagoda", "Navinna"],
+        "kicker": "Printouts for Nugegoda",
+        "h1": "Printouts for Nugegoda, from a 24-hour print shop in nearby Navinna",
+        "lede": "Walakulu Prints is in Navinna, Maharagama, a short ride from Nugegoda town. Send your files on WhatsApp from home, and your printouts are ready within 1 hour, day or night.",
+        "localLine": "නුගේගොඩ printout ගන්න ඕනෙද? ඔබේ file එක WhatsApp කරන්න. අපි නාවින්නේ, පැය 24 ම විවෘතයි.",
+        "sections": [
+          {
+            "h2": "Printouts in Nugegoda without going into town",
+            "p": [
+              "If you study at the University of Sri Jayewardenepura, work in Nugegoda or live in Gangodawila, Delkanda or Pagoda, you can order printouts without leaving home. WhatsApp the file, get the bill, pay by bank transfer, and we print it.",
+              "We are open 24 hours, every day of the year, weekends and public holidays included. Black and white A4 is {bw} a side and colour is {color} a side, with no extra fee for urgent jobs."
+            ]
+          },
+          {
+            "h2": "Getting your printouts from Navinna to Nugegoda",
+            "p": [
+              "Collect them free from {address}, at any hour.",
+              "Or have them sent to your door in Nugegoda by PickMe Flash or Uber Parcel. The customer pays the delivery fee, which depends on the service and distance."
+            ]
+          }
+        ],
+        "faq": [
+          { "q": "Is Walakulu Prints in Nugegoda?", "a": "We are in Navinna, Maharagama, close to Nugegoda, at {address}. You can order from Nugegoda on WhatsApp and pick up free, or have your printouts sent by PickMe Flash or Uber Parcel." },
+          { "q": "How much do printouts cost?", "a": "A black and white A4 side is {bw} and a colour A4 side is {color}. A double-sided page counts as two sides." },
+          { "q": "Can I get printouts late at night near Nugegoda?", "a": "Yes. We are open 24 hours a day, 7 days a week, with no extra fee for urgent or late-night printouts. Your printouts are ready within 1 hour." },
+          { "q": "Can university students print assignments here?", "a": "Yes. WhatsApp your assignment, notes or past papers to {phone} with the number of copies and which pages need colour. PDF keeps your layout exactly as you made it." }
+        ]
+      },
+      {
+        "slug": "assignment-printing",
+        "updated": "2026-12-19",
+        "nav": "Assignment printing",
+        "title": "Assignment Printing Maharagama & Nugegoda | Walakulu Prints",
+        "description": "Print your assignment tonight. WhatsApp the PDF to our 24/7 print shop in Navinna, Maharagama: B/W LKR 5, colour LKR 15 a side, ready within 1 hour.",
+        "serviceName": "Assignment printing",
+        "areaServed": ["Maharagama", "Navinna", "Nugegoda", "Kottawa", "Pannipitiya"],
+        "kicker": "Assignment printing",
+        "h1": "Assignment printing, open 24 hours near Maharagama and Nugegoda",
+        "lede": "Deadline tomorrow morning? WhatsApp your assignment to Walakulu Prints in Navinna, Maharagama. We print it at any hour, ready within 1 hour, with no extra fee for urgent jobs.",
+        "localLine": "Assignment එක print කරගන්න ඕනෙද? PDF එක WhatsApp කරන්න. පැය 24 ම විවෘතයි.",
+        "sections": [
+          {
+            "h2": "What it costs to print an assignment",
+            "p": [
+              "Black and white A4 is {bw} a side and colour is {color} a side. A 20-page assignment in black and white costs {total:20bw}. Add a colour cover page and it comes to {total:20bw+1color}.",
+              "Printing copies for a group? Multiply by the number of copies. The quick estimate on our home page works it out for you."
+            ]
+          },
+          {
+            "h2": "How to send your assignment for printing",
+            "p": [
+              "Save it as a PDF, so the layout, fonts and page numbers stay exactly as you made them, and check that the page size is A4.",
+              "WhatsApp the file to {phone} with the number of copies and which pages need colour. We send the final bill, you pay by bank transfer and share the slip, and we start printing."
+            ]
+          }
+        ],
+        "faq": [
+          { "q": "Can I print my assignment at night?", "a": "Yes. We are open 24 hours a day, 365 days a year. WhatsApp the file at any hour and it is ready within 1 hour, with no extra fee." },
+          { "q": "How much does it cost to print a 20-page assignment?", "a": "In black and white it costs {total:20bw} (20 A4 sides at {bw}). With a colour cover page it is {total:20bw+1color}." },
+          { "q": "Which file format is best for printing an assignment?", "a": "PDF keeps your layout and fonts exactly as you made them. Word files and images are fine too." },
+          { "q": "Can someone collect my assignment, or can you deliver it?", "a": "Pickup is free in Navinna, Maharagama, at any time. You can also have it sent by PickMe Flash or Uber Parcel within Colombo and the suburbs, or by Fardar Express courier anywhere in Sri Lanka. The customer pays the delivery fee." }
+        ]
+      }
+    ]
+  },
+
   "seo": {
+    "lastmod": "2026-12-19",
     "title": "24 Hour Printing in Maharagama & Navinna | Walakulu Prints",
     "description": "Print shop in Navinna, Maharagama, open 24/7. WhatsApp your CV, assignment or notes: A4 B/W LKR 5, colour LKR 15 a side. Free pickup or Colombo delivery.",
     "keywords": "printing Maharagama, print shop Navinna, 24 hour printing Sri Lanka, document printing Colombo, A4 printing price Sri Lanka, colour printing Maharagama, WhatsApp printing, assignment printing, emergency printing",

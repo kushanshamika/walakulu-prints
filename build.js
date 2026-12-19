@@ -3,7 +3,8 @@
  * Walakulu Prints — static site builder.
  *
  * Reads site.json (the single source of truth) and writes:
- *   index.html, sitemap.xml, robots.txt, site.webmanifest
+ *   index.html, one <slug>/index.html per local page (site.json → pages.items),
+ *   404.html, sitemap.xml, robots.txt, site.webmanifest
  *
  * Usage:  node build.js        (no dependencies needed, Node 16+)
  */
@@ -28,6 +29,22 @@ const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(B.mapEmbed
 const price = (id) => P.items.find((i) => i.id === id);
 const fmt = (n) => `${P.currency} ${n}`;
 const priceRange = `${fmt(Math.min(...P.items.map((i) => i.price)))} – ${fmt(Math.max(...P.items.map((i) => i.price)))}`;
+
+/* ---------- Local landing pages (site.json → pages.items) ---------- */
+const PAGES = (S.pages && S.pages.items) || [];
+const pageUrl = (p) => url(`${p.slug}/`);
+const pagePath = (p) => `/${p.slug}/`;
+/* Fill {phone}, {bw}, {color}, {address} and {total:20bw+1color} from site.json values. */
+const fill = (t) => String(t)
+  .replace(/\{total:([^}]+)\}/g, (_, expr) => fmt(expr.split('+').reduce((sum, part) => {
+    const m = part.trim().match(/^(\d+)\s*(bw|color)$/);
+    if (!m) throw new Error(`Bad {total:...} token: ${expr}`);
+    return sum + Number(m[1]) * price(m[2]).price;
+  }, 0)))
+  .replace(/\{phone\}/g, C.phoneDisplay)
+  .replace(/\{bw\}/g, fmt(price('bw').price))
+  .replace(/\{color\}/g, fmt(price('color').price))
+  .replace(/\{address\}/g, `${B.street}, ${B.area}, ${B.city}`);
 
 /* ---------- Structured data (schema.org JSON-LD) ---------- */
 const jsonLd = {
@@ -122,6 +139,58 @@ const icon = {
 };
 const deliveryIcons = [icon.store, icon.bike, icon.truck];
 
+/* ---------- Shared header, footer and links (base '' = home page, '/' = other pages) ---------- */
+const header = (base) => `<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="${base ? base : '#top'}" aria-label="${esc(B.name)} home">
+      <img src="${base}assets/logo-horizontal.png" alt="${esc(B.name)} logo" width="320" height="128">
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="${base}#prices">Prices</a></li>
+        <li><a href="${base}#how-it-works">How it works</a></li>
+        <li><a href="${base}#delivery">Delivery</a></li>
+        <li><a href="${base}#location">Location</a></li>
+        <li><a href="${base}#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-dark btn-sm" href="${esc(waLink())}" target="_blank" rel="noopener" data-wa>${icon.wa}<span>WhatsApp us</span></a>
+  </div>
+</header>`;
+const footer = (base) => `<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <img src="${base}assets/logo-horizontal.png" alt="${esc(B.name)}" width="200" height="80" class="foot-logo" loading="lazy">
+      <p>${esc(B.tagline)}. B/W and colour A4 printing with pickup and island-wide delivery.</p>
+    </div>
+    <div>
+      <h2 class="foot-h">Visit</h2>
+      <p>${esc(B.street)}, ${esc(B.area)},<br>${esc(B.city)}, ${esc(B.countryName)}</p>
+    </div>
+    <div>
+      <h2 class="foot-h">Contact</h2>
+      <p><a href="tel:${esc(C.phoneIntl)}" data-tel><span data-bind="contact.phoneDisplay">${esc(C.phoneDisplay)}</span></a><br>
+      <a href="${esc(waLink())}" target="_blank" rel="noopener" data-wa>WhatsApp</a>${C.facebook ? `<br>
+      <a href="${esc(C.facebook)}" target="_blank" rel="noopener">Facebook</a>` : ''}</p>
+    </div>
+    <div>
+      <h2 class="foot-h">Hours</h2>
+      <p>Open 24 hours<br>Monday – Sunday, 365 days</p>
+    </div>
+  </div>
+  ${PAGES.length ? `<div class="wrap foot-areas">
+    <h2 class="foot-h">Printing near you</h2>
+    <p>${PAGES.map((p) => `<a href="${esc(pagePath(p))}">${esc(p.nav)}</a>`).join(' · ')}</p>
+  </div>` : ''}
+  <div class="wrap foot-base">
+    <p>© <span id="year">${new Date().getFullYear()}</span> ${esc(B.name)}, ${esc(B.city)}.</p>
+  </div>
+</footer>`;
+/* "Printing near you" links to the local pages; current = slug of the page being built. */
+const areaLinks = (current) => PAGES.length ? `<p class="area-links"><strong>Printing near you:</strong> ${PAGES
+  .filter((p) => p.slug !== current)
+  .map((p) => `<a href="${esc(pagePath(p))}">${esc(p.nav)}</a>`).join(' · ')}</p>` : '';
+
 /* ---------- Page ---------- */
 const bw = price('bw'), col = price('color');
 
@@ -169,23 +238,7 @@ const html = `<!DOCTYPE html>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="${esc(B.name)} home">
-      <img src="assets/logo-horizontal.png" alt="${esc(B.name)} logo" width="320" height="128">
-    </a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#prices">Prices</a></li>
-        <li><a href="#how-it-works">How it works</a></li>
-        <li><a href="#delivery">Delivery</a></li>
-        <li><a href="#location">Location</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
-    </nav>
-    <a class="btn btn-dark btn-sm" href="${esc(waLink())}" target="_blank" rel="noopener" data-wa>${icon.wa}<span>WhatsApp us</span></a>
-  </div>
-</header>
+${header('')}
 
 <main id="main">
   <!-- HERO -->
@@ -353,6 +406,7 @@ const html = `<!DOCTYPE html>
           ${C.facebook ? `<li>${icon.fb}<a href="${esc(C.facebook)}" target="_blank" rel="noopener">Facebook: ${esc(C.facebookDisplay || 'our Page')}</a></li>` : ''}
           <li>${icon.clock}<span>Open 24 hours · 7 days · 365 days</span></li>
         </ul>
+        ${areaLinks('')}
         <a class="btn btn-dark" href="${esc(B.mapUrl)}" target="_blank" rel="noopener">${icon.pin}<span>Get directions</span></a>
       </div>
       <div class="map">
@@ -388,31 +442,7 @@ const html = `<!DOCTYPE html>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap foot-grid">
-    <div>
-      <img src="assets/logo-horizontal.png" alt="${esc(B.name)}" width="200" height="80" class="foot-logo" loading="lazy">
-      <p>${esc(B.tagline)}. B/W and colour A4 printing with pickup and island-wide delivery.</p>
-    </div>
-    <div>
-      <h2 class="foot-h">Visit</h2>
-      <p>${esc(B.street)}, ${esc(B.area)},<br>${esc(B.city)}, ${esc(B.countryName)}</p>
-    </div>
-    <div>
-      <h2 class="foot-h">Contact</h2>
-      <p><a href="tel:${esc(C.phoneIntl)}" data-tel><span data-bind="contact.phoneDisplay">${esc(C.phoneDisplay)}</span></a><br>
-      <a href="${esc(waLink())}" target="_blank" rel="noopener" data-wa>WhatsApp</a>${C.facebook ? `<br>
-      <a href="${esc(C.facebook)}" target="_blank" rel="noopener">Facebook</a>` : ''}</p>
-    </div>
-    <div>
-      <h2 class="foot-h">Hours</h2>
-      <p>Open 24 hours<br>Monday – Sunday, 365 days</p>
-    </div>
-  </div>
-  <div class="wrap foot-base">
-    <p>© <span id="year">${new Date().getFullYear()}</span> ${esc(B.name)}, ${esc(B.city)}.</p>
-  </div>
-</footer>
+${footer('')}
 
 <a class="fab" href="${esc(orderLink)}" target="_blank" rel="noopener" data-wa-order>${icon.wa}<span class="fab-label">Order prints on WhatsApp</span></a>
 
@@ -422,15 +452,259 @@ const html = `<!DOCTYPE html>
 </html>
 `;
 
+/* ---------- Local landing pages ---------- */
+const businessNode = jsonLd['@graph'][0];
+const websiteNode = jsonLd['@graph'][1];
+
+/* Shared <head> for every page other than the home page (absolute asset paths). */
+const subHead = ({ title, description, canonical, robots = 'index, follow, max-image-preview:large', ld }) => `<!DOCTYPE html>
+<html lang="${esc(S.language)}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta name="robots" content="${esc(robots)}">
+${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ''}<meta name="theme-color" content="#FFDE59">
+<meta name="geo.region" content="LK-11">
+<meta name="geo.placename" content="${esc(B.city)}">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_LK">
+<meta property="og:site_name" content="${esc(B.name)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+${canonical ? `<meta property="og:url" content="${esc(canonical)}">\n` : ''}<meta property="og:image" content="${esc(url('assets/og-image.jpg'))}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(B.name)} logo">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="/assets/styles.css">
+${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+${header('/')}
+`;
+
+const subTail = () => `
+${footer('/')}
+
+<a class="fab" href="${esc(orderLink)}" target="_blank" rel="noopener" data-wa-order>${icon.wa}<span class="fab-label">Order prints on WhatsApp</span></a>
+
+<script>window.SITE=${JSON.stringify({ currency: P.currency, prices: Object.fromEntries(P.items.map((i) => [i.id, i.price])), whatsapp: C.whatsapp, waMessage: C.whatsappMessage, orderMessage: C.orderMessage || C.whatsappMessage, name: B.name, srcParam: (S.tracking && S.tracking.param) || 'src', sources: (S.tracking && S.tracking.sources) || {} }).replace(/</g, '\\u003c')};</script>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
+`;
+
+const renderPage = (p) => {
+  const canonical = pageUrl(p);
+  const faq = (p.faq || []).map((f) => ({ q: fill(f.q), a: fill(f.a) }));
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      businessNode,
+      websiteNode,
+      {
+        '@type': 'WebPage',
+        '@id': `${canonical}#webpage`,
+        url: canonical,
+        name: p.title,
+        description: p.description,
+        inLanguage: S.language,
+        isPartOf: { '@id': url('#website') },
+        about: { '@id': url('#business') },
+        breadcrumb: { '@id': `${canonical}#breadcrumb` },
+        dateModified: p.updated || today,
+      },
+      {
+        '@type': 'Service',
+        '@id': `${canonical}#service`,
+        name: p.serviceName || p.nav,
+        serviceType: 'Document printing',
+        url: canonical,
+        provider: { '@id': url('#business') },
+        areaServed: (p.areaServed || S.seo.areaServed).map((n) => ({ '@type': 'Place', name: n })),
+        hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' },
+        offers: P.items.map((i) => ({
+          '@type': 'Offer',
+          name: `${i.name} ${i.size} printing`,
+          priceSpecification: { '@type': 'UnitPriceSpecification', price: i.price, priceCurrency: P.currency, unitText: i.unit },
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonical}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: url() },
+          { '@type': 'ListItem', position: 2, name: p.nav, item: canonical },
+        ],
+      },
+      ...(faq.length ? [{
+        '@type': 'FAQPage',
+        '@id': `${canonical}#faq`,
+        mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      }] : []),
+    ],
+  };
+
+  return subHead({ title: p.title, description: p.description, canonical, ld }) + `
+<main id="main">
+  <section class="hero page-hero" id="top">
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">${esc(p.nav)}</span></nav>
+      <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Open now · ${esc(S.availability.headline)}</p>
+      <h1>${esc(p.h1)}</h1>
+      <p class="lede">${esc(fill(p.lede))}</p>
+      ${p.localLine ? `<p class="local-line" lang="si">${esc(fill(p.localLine))}</p>` : ''}
+      <div class="cta-row">
+        <a class="btn btn-dark btn-lg" href="${esc(waLink())}" target="_blank" rel="noopener" data-wa>${icon.wa}<span>Send documents on WhatsApp</span></a>
+        <a class="btn btn-line btn-lg" href="tel:${esc(C.phoneIntl)}" data-tel>${icon.phone}<span>${esc(C.phoneDisplay)}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section page-copy">
+    <div class="wrap narrow">
+      ${(p.sections || []).map((sec) => `
+      <h2>${esc(fill(sec.h2))}</h2>
+      ${sec.p.map((t) => `<p>${esc(fill(t))}</p>`).join('\n      ')}`).join('\n')}
+    </div>
+  </section>
+
+  <section class="section alt" id="prices" aria-labelledby="prices-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Prices</p>
+        <h2 id="prices-h">A4 printing prices</h2>
+        <p>${esc(P.note)} Same price at 3 pm or 3 am.</p>
+      </div>
+      <div class="price-grid">
+        ${P.items.map((i) => `
+        <article class="price-card price-${esc(i.id)}">
+          <div class="swatch" aria-hidden="true"></div>
+          <h3>${esc(i.name)} <span>${esc(i.size)}</span></h3>
+          <p class="amount"><small>${esc(P.currency)}</small> <strong>${esc(i.price)}</strong> <em>${esc(i.unit)}</em></p>
+          <p>${esc(i.description)}</p>
+        </article>`).join('')}
+        <article class="card">
+          <div class="card-icon">${icon.bolt}</div>
+          <h3>No emergency fee</h3>
+          <p>${esc(S.availability.emergency)} Open ${esc(S.availability.headline)}.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How to order</p>
+        <h2 id="how-h">Print in ${S.steps.length} easy steps</h2>
+        <p>No account, no upload portal. Everything happens on WhatsApp.</p>
+      </div>
+      <ol class="steps">
+        ${S.steps.map((s, n) => `
+        <li class="step">
+          <span class="step-no" aria-hidden="true">${String(n + 1).padStart(2, '0')}</span>
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.text)}</p>
+        </li>`).join('')}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt" id="delivery" aria-labelledby="delivery-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Pickup and delivery</p>
+        <h2 id="delivery-h">Pick up in ${esc(B.area)}, or we send it to you</h2>
+        <p>${esc(B.name)}, ${esc(B.street)}, ${esc(B.area)}, ${esc(B.city)}. The customer pays the delivery fee.</p>
+      </div>
+      <div class="cards-3">
+        ${S.delivery.map((d, n) => `
+        <article class="card">
+          <div class="card-icon">${deliveryIcons[n] || icon.truck}</div>
+          <span class="badge">${esc(d.badge)}</span>
+          <h3>${esc(d.name)}</h3>
+          <p>${esc(d.text)}</p>
+        </article>`).join('')}
+      </div>
+      <div class="center"><a class="btn btn-line" href="${esc(B.mapUrl)}" target="_blank" rel="noopener">${icon.pin}<span>Get directions</span></a></div>
+    </div>
+  </section>
+
+  ${faq.length ? `<section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-h">${esc(p.nav)}: questions, answered</h2>
+      </div>
+      <div class="faq">
+        ${faq.map((f, n) => `
+        <details${n === 0 ? ' open' : ''}>
+          <summary><h3>${esc(f.q)}</h3></summary>
+          <p>${esc(f.a)}</p>
+        </details>`).join('')}
+      </div>
+      <p class="area-links"><strong>More:</strong> ${[`<a href="/">Home page and price calculator</a>`, ...PAGES.filter((o) => o.slug !== p.slug).map((o) => `<a href="${esc(pagePath(o))}">${esc(o.nav)}</a>`)].join(' · ')}</p>
+    </div>
+  </section>` : ''}
+
+  <section class="final-cta">
+    <div class="wrap">
+      <h2>Got something to print? Send it now.</h2>
+      <p>We reply around the clock — ${esc(S.availability.headline)}.</p>
+      <a class="btn btn-dark btn-lg" href="${esc(waLink())}" target="_blank" rel="noopener" data-wa>${icon.wa}<span>WhatsApp ${esc(C.phoneDisplay)}</span></a>
+    </div>
+  </section>
+</main>
+` + subTail();
+};
+
+/* Not-found page: real 404 status on Cloudflare Pages instead of a copy of the home page. */
+const notFound = subHead({ title: `Page not found | ${B.name}`, description: S.seo.description, robots: 'noindex, follow' }) + `
+<main id="main">
+  <section class="hero page-hero" id="top">
+    <div class="wrap narrow">
+      <h1>Sorry, that page is not here.</h1>
+      <p class="lede">You can still print anything, any time: WhatsApp your file and we reply around the clock.</p>
+      <div class="cta-row">
+        <a class="btn btn-dark btn-lg" href="${esc(waLink())}" target="_blank" rel="noopener" data-wa>${icon.wa}<span>Send documents on WhatsApp</span></a>
+        <a class="btn btn-line btn-lg" href="/">${icon.arrow}<span>Go to the home page</span></a>
+      </div>
+      ${areaLinks('')}
+    </div>
+  </section>
+</main>
+` + subTail();
+
 /* ---------- Write files ---------- */
 const write = (f, c) => { fs.writeFileSync(path.join(ROOT, f), c); console.log('  wrote', f); };
 
 console.log(`Building ${B.name} → ${S.siteUrl}`);
 write('index.html', html);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${url('sitemap.xml')}\n`);
+PAGES.forEach((p) => {
+  fs.mkdirSync(path.join(ROOT, p.slug), { recursive: true });
+  write(`${p.slug}/index.html`, renderPage(p));
+});
+write('404.html', notFound);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${esc(url())}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>${esc(url())}</loc><lastmod>${S.seo.lastmod || today}</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+${PAGES.map((p) => `  <url><loc>${esc(pageUrl(p))}</loc><lastmod>${p.updated || today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`).join('\n')}
 </urlset>
 `);
 write('site.webmanifest', JSON.stringify({
