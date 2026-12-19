@@ -1,0 +1,9 @@
+{
+  "name": "walakulu-prints",
+  "private": true,
+  "description": "Walakulu Prints website. No dependencies: everything runs on plain Node.",
+  "scripts": {
+    "build": "node build.js",
+    "add-book": "node scripts/add-book.js"
+  }
+}

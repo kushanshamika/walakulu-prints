@@ -1,0 +1,43 @@
+{
+  "_readme": "Teachers' Guide catalogue. Easiest: npm run add-book -- --subject \"Mathematics\" --medium sinhala (see README). Or add an item to books by hand and run: node build.js. Each book becomes /teachers-guides/<slug>/ and a card on /teachers-guides/. Leave price null to show 'Price: ask on WhatsApp'. Leave cover null to show a yellow placeholder. Image paths are relative to the site root, e.g. assets/books/<slug>/cover.jpg. Set draft: true to hide a book.",
+
+  "listing": {
+    "slug": "teachers-guides",
+    "nav": "Teachers’ Guides",
+    "updated": "2026-12-19",
+    "title": "Grade 6 Teachers’ Guides, New Syllabus | Walakulu Prints",
+    "description": "Printed Grade 6 teachers’ guides for the new NIE syllabus, Sinhala and Tamil medium. Order on WhatsApp: courier island-wide or pickup in Navinna.",
+    "h1": "Grade 6 Teachers’ Guides for the new syllabus",
+    "lede": "Printed copies of the NIE teachers’ guides for Grade 6, in Sinhala and Tamil medium. Pick a guide, order it on WhatsApp and get it by courier or SL Post anywhere in Sri Lanka, or collect it in Navinna, Maharagama.",
+    "localLines": [
+      { "lang": "si", "text": "6 ශ්‍රේණිය ගුරු මාර්ගෝපදේශ සංග්‍රහ, නව විෂය නිර්දේශයට. WhatsApp කරලා order කරන්න." },
+      { "lang": "ta", "text": "தரம் 6 ஆசிரியர் வழிகாட்டி, புதிய பாடத்திட்டத்திற்கு. WhatsApp மூலம் ஆர்டர் செய்யுங்கள்." }
+    ],
+    "emptyText": "The first Grade 6 guides are being added. WhatsApp us to ask which guides are ready."
+  },
+
+  "delivery": {
+    "_readme": "Delivery for Teachers' Guides only (Ruchini, 18 and 19 Dec 2026). Print orders never show a delivery price.",
+    "options": [
+      { "name": "Fardar Express courier", "icon": "truck", "rates": [
+        { "area": "Western Province", "price": 400 },
+        { "area": "Outside Western Province", "price": 450 },
+        { "area": "Northern and Eastern Provinces", "price": 550 }
+      ] },
+      { "name": "SL Post", "icon": "mail", "rates": [
+        { "area": "All island, flat rate", "price": 200 }
+      ] },
+      { "name": "Self pickup", "icon": "store", "text": "Collect your book from Navinna, Maharagama." },
+      { "name": "PickMe Flash", "icon": "bike", "text": "Colombo only. The PickMe fee depends on the distance." }
+    ]
+  },
+
+  "steps": [
+    { "title": "Order on WhatsApp", "text": "Tap the Order button. The message already names the book: add the number of copies and your town." },
+    { "title": "Get your bill", "text": "We reply with the price of the book and the delivery you chose." },
+    { "title": "Make a bank transfer", "text": "Transfer the amount and send the payment slip on WhatsApp." },
+    { "title": "Receive your book", "text": "We send it by Fardar Express or SL Post, or you collect it in Navinna." }
+  ],
+
+  "books": []
+}

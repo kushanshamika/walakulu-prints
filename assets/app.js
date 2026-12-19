@@ -22,7 +22,19 @@
     /* The sticky order button opens WhatsApp with a ready-to-fill order template. */
     var order = S.orderMessage || S.waMessage;
     if (order) document.querySelectorAll('[data-wa-order]').forEach(function (a) { a.href = waLink(order); });
+    /* Links with their own message (e.g. "order this book") keep that message and get the same tag. */
+    document.querySelectorAll('[data-wa-msg]').forEach(function (a) { a.href = waLink(a.getAttribute('data-wa-msg')); });
   }
+
+  /* Book photo gallery: tap a thumbnail to show it large. */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('.thumb');
+    var main = $('g-main');
+    if (!t || !main) return;
+    main.src = t.getAttribute('data-full');
+    main.alt = t.getAttribute('data-alt') || '';
+    document.querySelectorAll('.thumb').forEach(function (b) { b.classList.toggle('is-on', b === t); b.setAttribute('aria-pressed', b === t ? 'true' : 'false'); });
+  });
 
   function calc() {
     var bw = num($('c-bw'), 0), col = num($('c-col'), 0), copies = num($('c-copies'), 1);

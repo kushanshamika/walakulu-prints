@@ -26,7 +26,9 @@
     "phoneDisplay": "077 548 9485",
     "phoneIntl": "+94775489485",
     "facebook": "https://www.facebook.com/walakulu.prints",
-    "facebookDisplay": "walakulu.prints"
+    "facebookDisplay": "walakulu.prints",
+    "tiktok": "https://www.tiktok.com/@walakulu.prints",
+    "tiktokDisplay": "@walakulu.prints"
   },
 
   "tracking": {
@@ -38,7 +40,8 @@
       "fbg": "a Facebook group",
       "wa": "WhatsApp Status",
       "ig": "Instagram",
-      "qr": "a printed QR code"
+      "qr": "a printed QR code",
+      "ikman": "ikman.lk"
     }
   },
 
@@ -207,7 +210,7 @@
     "description": "Print shop in Navinna, Maharagama, open 24/7. WhatsApp your CV, assignment or notes: A4 B/W LKR 5, colour LKR 15 a side. Free pickup or Colombo delivery.",
     "keywords": "printing Maharagama, print shop Navinna, 24 hour printing Sri Lanka, document printing Colombo, A4 printing price Sri Lanka, colour printing Maharagama, WhatsApp printing, assignment printing, emergency printing",
     "geo": { "latitude": 6.8574063, "longitude": 79.9215247 },
-    "sameAs": ["https://www.facebook.com/walakulu.prints"],
+    "sameAs": ["https://www.facebook.com/walakulu.prints", "https://www.tiktok.com/@walakulu.prints"],
     "areaServed": ["Maharagama", "Navinna", "Nugegoda", "Kottawa", "Pannipitiya", "Boralesgamuwa", "Colombo", "Sri Lanka"]
   }
 }
