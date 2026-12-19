@@ -194,7 +194,59 @@ p { margin: 0 0 1em; }
 .foot-areas { border-top: 1px solid #333; margin-top: 40px; padding-top: 22px; }
 .foot-areas p { margin: 0; line-height: 1.9; }
 
+/* Teachers' Guide catalogue */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.eyebrow svg { width: 1.1em; height: 1.1em; }
+.book-group { font-size: 1.35rem; margin: 0 0 22px; display: inline-block; background: var(--yellow); border: 2.5px solid var(--ink); border-radius: 999px; padding: .35em .9em; }
+.book-grid + .book-group { margin-top: 56px; }
+.book-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 28px 24px; }
+.book-card a { display: block; text-decoration: none; height: 100%; }
+.book-card h3 { margin: 16px 0 4px; font-size: 1.12rem; }
+.book-card a:hover .book-cover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
+.book-cover { aspect-ratio: 210 / 297; border: 2.5px solid var(--ink); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); background: #fff; transition: transform .15s, box-shadow .15s; }
+.book-cover img, .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+.book-local { font-weight: 700; margin: 0 0 2px; font-size: .95rem; }
+.book-meta { color: var(--muted); font-size: .92rem; margin: 0 0 6px; }
+.book-price { font-weight: 900; font-size: 1.2rem; margin: 0; font-stretch: 112%; }
+.book-price.ask, .book-price-lg.ask { font-size: 1rem; font-weight: 800; color: var(--ink-2); }
+.cover-ph { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 18px; background: var(--yellow); background-image: linear-gradient(90deg, var(--c) 0 33%, var(--m) 0 66%, var(--y) 0); background-size: 100% 10px; background-repeat: no-repeat; background-position: bottom; background-color: var(--yellow); text-align: left; }
+.ph-grade { align-self: flex-start; background: var(--ink); color: var(--yellow); font-weight: 800; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; padding: .3em .7em; border-radius: 999px; }
+.ph-subject { font-weight: 900; font-size: 1.5rem; line-height: 1.05; font-stretch: 115%; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.ph-medium { font-weight: 700; }
+.ph-note { margin-top: 10px; font-size: .78rem; font-weight: 600; color: #4a4325; }
+.cover-ph-lg .ph-subject { font-size: clamp(2rem, 4vw, 2.8rem); }
+.cover-ph-lg .ph-grade { font-size: .95rem; }
+.empty-books { max-width: 620px; }
+.empty-books p { font-size: 1.12rem; margin-bottom: 20px; }
+.book-hero h1 { font-size: clamp(2rem, 4vw, 3.1rem); }
+.book-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
+.gallery-main { aspect-ratio: 210 / 297; border: 2.5px solid var(--ink); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: #fff; max-width: 440px; }
+.gallery-thumbs { list-style: none; margin: 18px 0 0; padding: 4px; display: flex; gap: 12px; overflow-x: auto; }
+.thumb { padding: 0; border: 2.5px solid var(--ink); border-radius: 8px; overflow: hidden; width: 72px; aspect-ratio: 210 / 297; background: #fff; cursor: pointer; opacity: .7; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb.is-on, .thumb:hover { opacity: 1; box-shadow: 3px 3px 0 var(--ink); }
+.book-price-lg { display: flex; align-items: baseline; gap: .3em; margin: 8px 0 24px; }
+.book-price-lg small { font-weight: 800; font-size: 1.1rem; }
+.book-price-lg strong { font-size: 3.4rem; font-weight: 900; line-height: 1; letter-spacing: -.03em; font-stretch: 115%; }
+.book-price-lg.ask { background: #fff; border: 2.5px solid var(--ink); border-radius: 12px; padding: .6em 1em; display: inline-block; }
+.book-facts { list-style: none; padding: 0; margin: 30px 0 0; border: 2.5px solid var(--ink); border-radius: 14px; background: #fff; overflow: hidden; max-width: 520px; }
+.book-facts li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 18px; border-bottom: 1.5px dashed #bbb; }
+.book-facts li:last-child { border-bottom: 0; }
+.book-facts span { color: var(--muted); font-weight: 600; }
+.book-facts b { text-align: right; }
+.cards-4 { grid-template-columns: repeat(4, 1fr); }
+.cards-4 .card { padding: 26px 22px; }
+.rates { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.rates li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1.5px dashed #bbb; padding: 4px 0; color: var(--ink-2); font-size: .95rem; }
+.rates b { white-space: nowrap; color: var(--ink); }
+.book-grid + .area-links { margin-top: 36px; }
+.fine-print { font-size: .9rem; color: var(--muted); margin-top: 32px; max-width: 46em; }
+
+@media (max-width: 1180px) {
+  .nav, .nav ul { gap: 18px; }
+}
 @media (max-width: 1020px) {
+  .cards-4 { grid-template-columns: 1fr 1fr; }
   .nav nav { display: none; }
   .nav .btn { margin-left: auto; }
   .price-grid { grid-template-columns: 1fr 1fr; }
@@ -206,6 +258,9 @@ p { margin: 0 0 1em; }
   .hero { padding: 40px 0 64px; }
   .hero-grid, .loc-grid { grid-template-columns: 1fr; gap: 44px; }
   .cards-3 { grid-template-columns: 1fr; }
+  .cards-4 { grid-template-columns: 1fr 1fr; }
+  .book-layout { grid-template-columns: 1fr; gap: 32px; }
+  .gallery-main { max-width: 340px; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
   .section { padding: 72px 0; }
   .fab { left: 14px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: auto; height: 58px; border-radius: 999px; display: flex; justify-content: center; align-items: center; gap: .55em; color: var(--ink); font-weight: 800; font-size: 1.06rem; text-decoration: none; }
@@ -224,6 +279,11 @@ p { margin: 0 0 1em; }
   .cta-row .btn { width: 100%; justify-content: center; }
   .foot-grid { grid-template-columns: 1fr; }
   .amount strong { font-size: 3.6rem; }
+  .cards-4 { grid-template-columns: 1fr; }
+  .book-grid { grid-template-columns: 1fr 1fr; gap: 22px 16px; }
+  .ph-subject { font-size: 1.15rem; }
+  .cover-ph { padding: 12px; }
+  .gallery-main { max-width: 280px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

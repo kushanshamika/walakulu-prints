@@ -23,6 +23,41 @@ values above, and `{total:20bw+1color}` becomes the price of 20 B/W sides plus 1
 
 `404.html` is shown for addresses that don't exist, so Google doesn't see copies of the home page.
 
+## Teachers' Guides (book catalogue)
+
+Every book in `data/books.json` gets its own page at `/teachers-guides/<slug>/` and a card on the
+listing page `/teachers-guides/`, and both are added to `sitemap.xml`. While there are no books, the listing
+page says the guides are being added and is kept out of Google (`noindex`, not in the sitemap).
+
+**Add a book with one command** (you need Node.js installed; nothing else):
+
+```
+npm run add-book -- --subject "Mathematics" --medium sinhala --local-title "ගණිතය ගුරු මාර්ගෝපදේශ සංග්‍රහය"
+```
+
+That adds the book, creates its page and rebuilds the site. Run it again for the same subject and medium to
+add the rest when you have them, for example:
+
+```
+npm run add-book -- --subject "Mathematics" --medium sinhala --price 1500 --cover ~/Pictures/maths-cover.jpg --images ~/Pictures/maths-p1.jpg,~/Pictures/maths-p2.jpg
+```
+
+- `--medium` is `sinhala`, `tamil` or `english`; `--grade` defaults to 6.
+- Without `--price` the page shows "Price: ask on WhatsApp". Without `--cover` it shows a yellow placeholder.
+- Photos (JPG, PNG or WebP; convert iPhone HEIC photos first) are copied into `assets/books/<slug>/`.
+  Use portrait photos: covers are shown at A4 shape.
+- `--description "..."` replaces the standard text. `--draft` hides a book, `--publish` shows it again.
+- `npm run add-book -- --list` shows all books; `npm run add-book -- --remove <slug>` deletes one.
+- Don't forget the `--` after `add-book`. Then commit and push the changed files as usual.
+
+**Or edit the JSON yourself:** copy a book in `data/books.json`, change `slug`, `subject`, `medium` and the
+rest, then run `node build.js`. The delivery options and rates for books, the order steps and the listing page
+text are in the same file.
+
+Each book's WhatsApp button opens a message that names the book, and it keeps the "(Found you on ...)" tag
+when the visitor came from a `?src=` link. The page title, description, Product schema (with an Offer only
+when a price is set) and breadcrumbs follow the SEO Specialist's spec of 19 Dec 2026.
+
 ## Before going live
 
 - Set `siteUrl` in `site.json` to your real domain, then rebuild. It is used for the canonical URL,
@@ -35,7 +70,9 @@ values above, and `{total:20bw+1color}` becomes the price of 20 B/W sides plus 1
 | File | Purpose |
 |---|---|
 | `site.json` | All business data (the only file you normally edit) |
-| `build.js` | Generates `index.html`, the local pages, `404.html`, `sitemap.xml`, `robots.txt`, `site.webmanifest` |
+| `build.js` | Generates `index.html`, the local pages, the Teachers' Guide pages, `404.html`, `sitemap.xml`, `robots.txt`, `site.webmanifest` |
+| `data/books.json` | Teachers' Guide catalogue: books, book delivery rates, order steps |
+| `scripts/add-book.js` | The `npm run add-book` command |
 | `assets/styles.css` | Design |
 | `assets/app.js` | Price calculator, and live sync with `site.json` |
 | `assets/*.png, og-image.jpg, favicon.ico` | Logo, icons and social share image made from your logo |

@@ -2,8 +2,9 @@
 /**
  * Walakulu Prints — static site builder.
  *
- * Reads site.json (the single source of truth) and writes:
+ * Reads site.json (the single source of truth) and data/books.json, and writes:
  *   index.html, one <slug>/index.html per local page (site.json → pages.items),
+ *   teachers-guides/index.html and one teachers-guides/<slug>/index.html per book,
  *   404.html, sitemap.xml, robots.txt, site.webmanifest
  *
  * Usage:  node build.js        (no dependencies needed, Node 16+)
@@ -18,6 +19,8 @@ const B = S.business, C = S.contact, P = S.pricing;
 const esc = (v) => String(v)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+/* A WhatsApp message kept in a data attribute (newlines kept). */
+const escMsg = (m) => esc(m).replace(/\n/g, '&#10;');
 const url = (p = '') => S.siteUrl.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
 const today = new Date().toISOString().slice(0, 10);
 
@@ -45,6 +48,44 @@ const fill = (t) => String(t)
   .replace(/\{bw\}/g, fmt(price('bw').price))
   .replace(/\{color\}/g, fmt(price('color').price))
   .replace(/\{address\}/g, `${B.street}, ${B.area}, ${B.city}`);
+
+/* ---------- Teachers' Guide catalogue (data/books.json) ---------- */
+const BOOKS_FILE = path.join(ROOT, 'data', 'books.json');
+const CAT = fs.existsSync(BOOKS_FILE) ? JSON.parse(fs.readFileSync(BOOKS_FILE, 'utf8')) : null;
+const BOOKS = CAT ? (CAT.books || []).filter((b) => !b.draft) : [];
+const MEDIUM = {
+  sinhala: { name: 'Sinhala', lang: 'si' },
+  tamil: { name: 'Tamil', lang: 'ta' },
+  english: { name: 'English', lang: 'en' },
+};
+const medium = (b) => MEDIUM[String(b.medium).toLowerCase()] || { name: b.medium, lang: 'en' };
+const listPath = CAT ? `/${CAT.listing.slug}/` : '';
+const bookPath = (b) => `${listPath}${b.slug}/`;
+const bookName = (b) => `Grade ${b.grade} ${b.subject} Teachers’ Guide (${medium(b).name} Medium)`;
+const money = (n) => `${P.currency} ${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+const hasPrice = (b) => typeof b.price === 'number' && b.price > 0;
+const bookPrice = (b) => (hasPrice(b) ? money(b.price) : 'Price: ask on WhatsApp');
+const bookMsg = (b) => `Hi ${B.name}! I'd like to order this book:\n• ${bookName(b)}\n• Copies: 1\n• Delivery (Fardar Express, SL Post, pickup or PickMe): \n• My town: `;
+/* SEO patterns from the SEO Specialist's spec (week ending 20 Dec 2026). books.json title/description override them. */
+const bookTitle = (b) => {
+  if (b.title) return b.title;
+  const t = `Grade ${b.grade} ${b.subject} Teachers’ Guide, ${medium(b).name} Medium`;
+  return `${t} | ${B.name}`.length <= 60 ? `${t} | ${B.name}` : t;
+};
+const bookDescription = (b) => {
+  if (b.metaDescription) return b.metaDescription;
+  const base = `Printed Grade ${b.grade} ${b.subject} teachers’ guide, ${medium(b).name} medium, new NIE syllabus. ${hasPrice(b) ? money(b.price) + '.' : 'Ask the price on WhatsApp.'}`;
+  const long = `${base} Courier island-wide or pickup in ${B.area}.`;
+  if (long.length <= 155) return long;
+  const short = `${base} Island-wide delivery.`;
+  if (short.length > 155) console.warn(`  ! meta description for ${b.slug} is ${short.length} characters (max 155): set metaDescription in books.json`);
+  return short;
+};
+const bookText = (b) => b.description || `A printed copy of the National Institute of Education (NIE) teachers’ guide for Grade ${b.grade} ${b.subject}, ${medium(b).name} medium, for the new Grade ${b.grade} syllabus. Printed in ${B.area}, ${B.city}, and sent anywhere in ${B.countryName} by Fardar Express or SL Post, or ready to collect.`;
+const coverAlt = (b) => `Cover of the printed Grade ${b.grade} ${b.subject} teachers’ guide, ${medium(b).name} medium`;
+const pageAlt = (b, n) => `Inside page ${n} of the Grade ${b.grade} ${b.subject} teachers’ guide`;
+const bookImages = (b) => [b.cover, ...(b.images || [])].filter(Boolean);
+const absAsset = (p) => (/^https?:\/\//.test(p) ? p : url(p));
 
 /* ---------- Structured data (schema.org JSON-LD) ---------- */
 const jsonLd = {
@@ -135,6 +176,9 @@ const icon = {
   bike: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="17.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 6h2l3 11.5M5.5 17.5 9 10h7l-4 7.5h-6.5M12 6h3"/></svg>',
   truck: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M1 4h14v12H1zM15 9h4l4 4v3h-8z"/><circle cx="5.5" cy="18.5" r="2.5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="18.5" r="2.5" fill="#fff" stroke="currentColor" stroke-width="2"/></svg>',
   fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07Z"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a7.6 7.6 0 0 0 4.4 1.4V6.6A4.4 4.4 0 0 1 16.6 2Z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 5h18v14H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m3 6 9 7 9-7"/></svg>',
+  book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20M8 7h8"/></svg>',
   arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>',
 };
 const deliveryIcons = [icon.store, icon.bike, icon.truck];
@@ -152,6 +196,7 @@ const header = (base) => `<header class="site-header">
         <li><a href="${base}#delivery">Delivery</a></li>
         <li><a href="${base}#location">Location</a></li>
         <li><a href="${base}#faq">FAQ</a></li>
+        ${CAT ? `<li><a href="${esc(listPath)}">${esc(CAT.listing.nav)}</a></li>` : ''}
       </ul>
     </nav>
     <a class="btn btn-dark btn-sm" href="${esc(waLink())}" target="_blank" rel="noopener" data-wa>${icon.wa}<span>WhatsApp us</span></a>
@@ -171,7 +216,8 @@ const footer = (base) => `<footer class="site-footer">
       <h2 class="foot-h">Contact</h2>
       <p><a href="tel:${esc(C.phoneIntl)}" data-tel><span data-bind="contact.phoneDisplay">${esc(C.phoneDisplay)}</span></a><br>
       <a href="${esc(waLink())}" target="_blank" rel="noopener" data-wa>WhatsApp</a>${C.facebook ? `<br>
-      <a href="${esc(C.facebook)}" target="_blank" rel="noopener">Facebook</a>` : ''}</p>
+      <a href="${esc(C.facebook)}" target="_blank" rel="noopener">Facebook</a>` : ''}${C.tiktok ? `<br>
+      <a href="${esc(C.tiktok)}" target="_blank" rel="noopener">TikTok</a>` : ''}</p>
     </div>
     <div>
       <h2 class="foot-h">Hours</h2>
@@ -181,6 +227,10 @@ const footer = (base) => `<footer class="site-footer">
   ${PAGES.length ? `<div class="wrap foot-areas">
     <h2 class="foot-h">Printing near you</h2>
     <p>${PAGES.map((p) => `<a href="${esc(pagePath(p))}">${esc(p.nav)}</a>`).join(' · ')}</p>
+  </div>` : ''}
+  ${CAT ? `<div class="wrap foot-areas">
+    <h2 class="foot-h">Books</h2>
+    <p><a href="${esc(listPath)}">Grade 6 ${esc(CAT.listing.nav)}</a></p>
   </div>` : ''}
   <div class="wrap foot-base">
     <p>© <span id="year">${new Date().getFullYear()}</span> ${esc(B.name)}, ${esc(B.city)}.</p>
@@ -404,6 +454,7 @@ ${header('')}
           <li>${icon.phone}<a href="tel:${esc(C.phoneIntl)}" data-tel><span data-bind="contact.phoneDisplay">${esc(C.phoneDisplay)}</span></a></li>
           <li>${icon.wa}<a href="${esc(waLink())}" target="_blank" rel="noopener" data-wa>Chat on WhatsApp</a></li>
           ${C.facebook ? `<li>${icon.fb}<a href="${esc(C.facebook)}" target="_blank" rel="noopener">Facebook: ${esc(C.facebookDisplay || 'our Page')}</a></li>` : ''}
+          ${C.tiktok ? `<li>${icon.tiktok}<a href="${esc(C.tiktok)}" target="_blank" rel="noopener">TikTok: ${esc(C.tiktokDisplay || 'our profile')}</a></li>` : ''}
           <li>${icon.clock}<span>Open 24 hours · 7 days · 365 days</span></li>
         </ul>
         ${areaLinks('')}
@@ -497,10 +548,13 @@ ${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, 
 ${header('/')}
 `;
 
-const subTail = () => `
+/* fab: optional { msg, label } for a page-specific sticky WhatsApp button (e.g. a book order). */
+const subTail = (fab) => `
 ${footer('/')}
 
-<a class="fab" href="${esc(orderLink)}" target="_blank" rel="noopener" data-wa-order>${icon.wa}<span class="fab-label">Order prints on WhatsApp</span></a>
+${fab
+    ? `<a class="fab" href="${esc(waLink(fab.msg))}" target="_blank" rel="noopener" data-wa-msg="${escMsg(fab.msg)}">${icon.wa}<span class="fab-label">${esc(fab.label)}</span></a>`
+    : `<a class="fab" href="${esc(orderLink)}" target="_blank" rel="noopener" data-wa-order>${icon.wa}<span class="fab-label">Order prints on WhatsApp</span></a>`}
 
 <script>window.SITE=${JSON.stringify({ currency: P.currency, prices: Object.fromEntries(P.items.map((i) => [i.id, i.price])), whatsapp: C.whatsapp, waMessage: C.whatsappMessage, orderMessage: C.orderMessage || C.whatsappMessage, name: B.name, srcParam: (S.tracking && S.tracking.param) || 'src', sources: (S.tracking && S.tracking.sources) || {} }).replace(/</g, '\\u003c')};</script>
 <script src="/assets/app.js" defer></script>
@@ -690,6 +744,276 @@ const notFound = subHead({ title: `Page not found | ${B.name}`, description: S.s
 </main>
 ` + subTail();
 
+/* ---------- Teachers' Guide pages ---------- */
+/* Portrait cover, or a Brand-style placeholder until Ruchini adds a photo. */
+const coverHtml = (b, { big = false, lazy = true } = {}) => b.cover
+  ? `<img src="/${esc(b.cover.replace(/^\//, ''))}" alt="${esc(coverAlt(b))}" width="600" height="848"${lazy ? ' loading="lazy"' : ''}${big ? ' id="g-main"' : ''}>`
+  : `<div class="cover-ph${big ? ' cover-ph-lg' : ''}" role="img" aria-label="${esc(coverAlt(b))} (photo coming soon)">
+            <span class="ph-grade">Grade ${esc(b.grade)}</span>
+            <span class="ph-subject">${esc(b.subject)}</span>
+            <span class="ph-medium">${esc(medium(b).name)} medium</span>
+            <span class="ph-note">Teachers’ Guide · photo coming soon</span>
+          </div>`;
+
+const bookCard = (b) => `
+        <li class="book-card">
+          <a href="${esc(bookPath(b))}">
+            <div class="book-cover">${coverHtml(b)}</div>
+            <h3>Grade ${esc(b.grade)} ${esc(b.subject)}</h3>
+            ${b.localTitle ? `<p class="book-local" lang="${esc(medium(b).lang)}">${esc(b.localTitle)}</p>` : ''}
+            <p class="book-meta">${esc(medium(b).name)} medium · Teachers’ Guide</p>
+            <p class="book-price${hasPrice(b) ? '' : ' ask'}">${esc(bookPrice(b))}</p>
+          </a>
+        </li>`;
+
+const deliveryCards = () => `
+      <div class="cards-3 cards-4">
+        ${CAT.delivery.options.map((d) => `
+        <article class="card">
+          <div class="card-icon">${icon[d.icon] || icon.truck}</div>
+          <h3>${esc(d.name)}</h3>
+          ${d.rates ? `<ul class="rates">${d.rates.map((r) => `<li><span>${esc(r.area)}</span><b>${esc(money(r.price))}</b></li>`).join('')}</ul>` : ''}
+          ${d.text ? `<p>${esc(d.text)}</p>` : ''}
+        </article>`).join('')}
+      </div>`;
+
+const bookSteps = () => `
+      <ol class="steps">
+        ${CAT.steps.map((s, n) => `
+        <li class="step">
+          <span class="step-no" aria-hidden="true">${String(n + 1).padStart(2, '0')}</span>
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.text)}</p>
+        </li>`).join('')}
+      </ol>`;
+
+const notNie = `<p class="fine-print">${esc(B.name)} is a print shop in ${esc(B.area)}, ${esc(B.city)}. We sell printed copies of the NIE teachers’ guides; we are not the National Institute of Education.</p>`;
+
+const renderListing = () => {
+  const L = CAT.listing;
+  const canonical = url(listPath);
+  const groups = [];
+  BOOKS.forEach((b) => {
+    const key = `Grade ${b.grade} · ${medium(b).name} medium`;
+    let g = groups.find((x) => x.key === key);
+    if (!g) groups.push(g = { key, lang: medium(b).lang, books: [] });
+    g.books.push(b);
+  });
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      businessNode,
+      websiteNode,
+      {
+        '@type': 'CollectionPage',
+        '@id': `${canonical}#webpage`,
+        url: canonical,
+        name: L.title,
+        description: L.description,
+        inLanguage: S.language,
+        isPartOf: { '@id': url('#website') },
+        about: { '@id': url('#business') },
+        breadcrumb: { '@id': `${canonical}#breadcrumb` },
+        dateModified: [L.updated, ...BOOKS.map((b) => b.updated)].filter(Boolean).sort().pop() || today,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: BOOKS.length,
+          itemListElement: BOOKS.map((b, n) => ({ '@type': 'ListItem', position: n + 1, url: url(bookPath(b)), name: bookName(b) })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonical}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: url() },
+          { '@type': 'ListItem', position: 2, name: L.nav, item: canonical },
+        ],
+      },
+    ],
+  };
+  /* With no books yet the page stays out of Google and the sitemap, so it is never thin content. */
+  const robots = BOOKS.length ? undefined : 'noindex, follow';
+  const askMsg = `Hi ${B.name}! I'd like to ask about the Grade 6 teachers’ guides.`;
+  return subHead({ title: L.title, description: L.description, canonical, robots, ld }) + `
+<main id="main">
+  <section class="hero page-hero" id="top">
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">${esc(L.nav)}</span></nav>
+      <p class="eyebrow">${icon.book} Printed books · Island-wide delivery</p>
+      <h1>${esc(L.h1)}</h1>
+      <p class="lede">${esc(L.lede)}</p>
+      ${(L.localLines || []).map((l) => `<p class="local-line" lang="${esc(l.lang)}">${esc(l.text)}</p>`).join('\n      ')}
+    </div>
+  </section>
+
+  <section class="section" id="books" aria-labelledby="books-h">
+    <div class="wrap">
+      <h2 id="books-h" class="sr-only">All teachers’ guides</h2>
+      ${groups.length ? groups.map((g) => `
+      <h3 class="book-group">${esc(g.key)}</h3>
+      <ul class="book-grid">${g.books.map(bookCard).join('')}
+      </ul>`).join('\n') : `
+      <div class="card empty-books">
+        <p>${esc(L.emptyText)}</p>
+        <a class="btn btn-dark" href="${esc(waLink(askMsg))}" target="_blank" rel="noopener" data-wa-msg="${escMsg(askMsg)}">${icon.wa}<span>Ask on WhatsApp</span></a>
+      </div>`}
+    </div>
+  </section>
+
+  <section class="section alt" id="delivery" aria-labelledby="delivery-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Delivery for books</p>
+        <h2 id="delivery-h">Delivery anywhere in Sri Lanka</h2>
+        <p>Delivery is added to the price of the book. Choose the one that suits you when you order.</p>
+      </div>
+      ${deliveryCards()}
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How to order</p>
+        <h2 id="how-h">Order a guide in ${CAT.steps.length} steps</h2>
+      </div>
+      ${bookSteps()}
+      ${notNie}
+    </div>
+  </section>
+</main>
+` + subTail({ msg: askMsg, label: 'Ask about a guide on WhatsApp' });
+};
+
+const renderBook = (b) => {
+  const canonical = url(bookPath(b));
+  const m = medium(b);
+  const imgs = bookImages(b);
+  const name = bookName(b);
+  const msg = bookMsg(b);
+  const related = BOOKS.filter((o) => o.slug !== b.slug && o.medium === b.medium && o.grade === b.grade).slice(0, 3);
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      businessNode,
+      websiteNode,
+      {
+        '@type': 'ItemPage',
+        '@id': `${canonical}#webpage`,
+        url: canonical,
+        name: bookTitle(b),
+        description: bookDescription(b),
+        inLanguage: S.language,
+        isPartOf: { '@id': url('#website') },
+        breadcrumb: { '@id': `${canonical}#breadcrumb` },
+        mainEntity: { '@id': `${canonical}#product` },
+        dateModified: b.updated || today,
+      },
+      {
+        '@type': 'Product',
+        '@id': `${canonical}#product`,
+        name,
+        description: bookText(b),
+        category: 'Teachers’ guide',
+        inLanguage: m.lang,
+        url: canonical,
+        ...(imgs.length ? { image: imgs.map(absAsset) } : {}),
+        ...(hasPrice(b) ? {
+          offers: {
+            '@type': 'Offer',
+            url: canonical,
+            price: b.price,
+            priceCurrency: P.currency,
+            availability: 'https://schema.org/InStock',
+            seller: { '@id': url('#business') },
+          },
+        } : {}),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonical}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: url() },
+          { '@type': 'ListItem', position: 2, name: CAT.listing.nav, item: url(listPath) },
+          { '@type': 'ListItem', position: 3, name, item: canonical },
+        ],
+      },
+    ],
+  };
+  return subHead({ title: bookTitle(b), description: bookDescription(b), canonical, ld }) + `
+<main id="main">
+  <section class="hero page-hero book-hero" id="top">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="${esc(listPath)}">${esc(CAT.listing.nav)}</a> <span aria-hidden="true">›</span> <span aria-current="page">Grade ${esc(b.grade)} ${esc(b.subject)} (${esc(m.name)})</span></nav>
+      <div class="book-layout">
+        <div class="gallery">
+          <div class="gallery-main">${imgs.length ? `<img id="g-main" src="/${esc(imgs[0].replace(/^\//, ''))}" alt="${esc(b.cover ? coverAlt(b) : pageAlt(b, 1))}" width="600" height="848">` : coverHtml(b, { big: true, lazy: false })}</div>
+          ${imgs.length > 1 ? `<ul class="gallery-thumbs" aria-label="More photos of this book">${imgs.map((src, n) => `
+            <li><button type="button" class="thumb${n === 0 ? ' is-on' : ''}" data-full="/${esc(src.replace(/^\//, ''))}" data-alt="${esc(b.cover ? (n === 0 ? coverAlt(b) : pageAlt(b, n)) : pageAlt(b, n + 1))}" aria-label="Show photo ${n + 1} of ${imgs.length}"><img src="/${esc(src.replace(/^\//, ''))}" alt="" width="120" height="170" loading="lazy"></button></li>`).join('')}
+          </ul>` : ''}
+        </div>
+        <div class="book-info">
+          <p class="kicker">Teachers’ Guide · Grade ${esc(b.grade)}</p>
+          <h1>${esc(name)}</h1>
+          ${b.localTitle ? `<p class="local-line" lang="${esc(m.lang)}">${esc(b.localTitle)}</p>` : ''}
+          <p class="book-price-lg${hasPrice(b) ? '' : ' ask'}">${hasPrice(b) ? `<small>${esc(P.currency)}</small> <strong>${esc(money(b.price).replace(P.currency + ' ', ''))}</strong>` : 'Price: ask on WhatsApp'}</p>
+          <div class="cta-row">
+            <a class="btn btn-dark btn-lg" href="${esc(waLink(msg))}" target="_blank" rel="noopener" data-wa-msg="${escMsg(msg)}">${icon.wa}<span>Order via WhatsApp</span></a>
+          </div>
+          <ul class="book-facts">
+            <li><span>Grade</span><b>${esc(b.grade)}</b></li>
+            <li><span>Subject</span><b>${esc(b.subject)}</b></li>
+            <li><span>Medium</span><b>${esc(m.name)}</b></li>
+            <li><span>Syllabus</span><b>New NIE syllabus</b></li>
+            <li><span>Delivery</span><b>From ${esc(money(Math.min(...CAT.delivery.options.flatMap((d) => (d.rates || []).map((r) => r.price)))))}, island-wide</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section page-copy">
+    <div class="wrap narrow">
+      <h2>About this guide</h2>
+      ${String(bookText(b)).split(/\n\n+/).map((t) => `<p>${esc(t)}</p>`).join('\n      ')}
+      ${notNie}
+    </div>
+  </section>
+
+  <section class="section alt" id="delivery" aria-labelledby="delivery-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Delivery methods</p>
+        <h2 id="delivery-h">Get this guide anywhere in Sri Lanka</h2>
+        <p>Delivery is added to the price of the book. Tell us which one you want when you order.</p>
+      </div>
+      ${deliveryCards()}
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How to order</p>
+        <h2 id="how-h">Order this guide in ${CAT.steps.length} steps</h2>
+      </div>
+      ${bookSteps()}
+      <div class="center"><a class="btn btn-dark btn-lg" href="${esc(waLink(msg))}" target="_blank" rel="noopener" data-wa-msg="${escMsg(msg)}">${icon.wa}<span>Order via WhatsApp</span></a></div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="more-h">
+    <div class="wrap">
+      <h2 id="more-h">${related.length ? `More Grade ${esc(b.grade)} guides in ${esc(m.name)} medium` : 'All teachers’ guides'}</h2>
+      ${related.length ? `<ul class="book-grid">${related.map(bookCard).join('')}
+      </ul>` : ''}
+      <p class="area-links"><a href="${esc(listPath)}">See all ${esc(CAT.listing.nav)}</a> · <a href="/">Printing prices and calculator</a></p>
+    </div>
+  </section>
+</main>
+` + subTail({ msg, label: 'Order this guide on WhatsApp' });
+};
+
 /* ---------- Write files ---------- */
 const write = (f, c) => { fs.writeFileSync(path.join(ROOT, f), c); console.log('  wrote', f); };
 
@@ -701,10 +1025,35 @@ PAGES.forEach((p) => {
   write(`${p.slug}/index.html`, renderPage(p));
 });
 write('404.html', notFound);
+if (CAT) {
+  /* Rebuild the catalogue folder from scratch, so a removed book's page disappears too. */
+  const dir = path.join(ROOT, CAT.listing.slug);
+  const seen = new Set();
+  BOOKS.forEach((b) => {
+    if (!/^[a-z0-9-]+$/.test(b.slug || '')) throw new Error(`Book slug must be lowercase letters, numbers and hyphens: ${b.slug}`);
+    if (seen.has(b.slug)) throw new Error(`Two books have the same slug: ${b.slug}`);
+    seen.add(b.slug);
+    if (!b.subject || !b.medium || !b.grade) throw new Error(`Book ${b.slug} needs grade, subject and medium`);
+    bookImages(b).forEach((img) => {
+      if (!/^https?:\/\//.test(img) && !fs.existsSync(path.join(ROOT, img.replace(/^\//, '')))) console.warn(`  ! image not found for ${b.slug}: ${img}`);
+    });
+  });
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  write(`${CAT.listing.slug}/index.html`, renderListing());
+  BOOKS.forEach((b) => {
+    fs.mkdirSync(path.join(dir, b.slug), { recursive: true });
+    write(`${CAT.listing.slug}/${b.slug}/index.html`, renderBook(b));
+  });
+}
+const bookUrls = CAT && BOOKS.length ? [
+  `  <url><loc>${esc(url(listPath))}</loc><lastmod>${[CAT.listing.updated, ...BOOKS.map((b) => b.updated)].filter(Boolean).sort().pop() || today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
+  ...BOOKS.map((b) => `  <url><loc>${esc(url(bookPath(b)))}</loc><lastmod>${b.updated || today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`),
+] : [];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${esc(url())}</loc><lastmod>${S.seo.lastmod || today}</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-${PAGES.map((p) => `  <url><loc>${esc(pageUrl(p))}</loc><lastmod>${p.updated || today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`).join('\n')}
+${[...PAGES.map((p) => `  <url><loc>${esc(pageUrl(p))}</loc><lastmod>${p.updated || today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`), ...bookUrls].join('\n')}
 </urlset>
 `);
 write('site.webmanifest', JSON.stringify({
