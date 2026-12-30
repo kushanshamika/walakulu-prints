@@ -63,7 +63,7 @@
 
   /* Live sync: if site.json was edited without rebuilding, pick up new prices/contacts. */
   if (location.protocol.indexOf('http') === 0 && window.fetch) {
-    fetch('site.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    fetch('/site.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d) return;
       S.currency = d.pricing.currency;
       d.pricing.items.forEach(function (i) { S.prices[i.id] = i.price; });
