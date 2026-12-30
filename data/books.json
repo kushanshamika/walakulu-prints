@@ -3,22 +3,23 @@
   "listing": {
     "slug": "teachers-guides",
     "nav": "Teachers’ Guides",
-    "updated": "2026-12-19",
-    "title": "Grade 6 Teachers’ Guides, New Syllabus | Walakulu Prints",
-    "description": "Printed Grade 6 teachers’ guides for the new NIE syllabus, Sinhala and Tamil medium. Order on WhatsApp: courier island-wide or pickup in Navinna.",
-    "h1": "Grade 6 Teachers’ Guides for the new syllabus",
+    "updated": "2026-12-30",
+    "title": "Grade 6 Teachers’ Guides 2027 New Syllabus | ගුරු මාර්ගෝපදේශ",
+    "description": "Printed Grade 6 teachers’ guides for the 2027 new syllabus, Sinhala and Tamil medium. Order on WhatsApp: delivery island-wide or pickup in Navinna.",
+    "h1": "Grade 6 Teachers’ Guides for the 2027 new syllabus",
     "lede": "Printed copies of the NIE teachers’ guides for Grade 6, in Sinhala and Tamil medium. Pick a guide, order it on WhatsApp and get it by courier or SL Post anywhere in Sri Lanka, or collect it in Navinna, Maharagama.",
     "localLines": [
       {
         "lang": "si",
-        "text": "6 ශ්‍රේණිය ගුරු මාර්ගෝපදේශ සංග්‍රහ, නව විෂය නිර්දේශයට. WhatsApp කරලා order කරන්න."
+        "text": "6 ශ්‍රේණිය ගුරු මාර්ගෝපදේශ (ගුරු අත් පොත්), 2027 නව විෂය නිර්දේශයට. WhatsApp කරලා order කරන්න."
       },
       {
         "lang": "ta",
-        "text": "தரம் 6 ஆசிரியர் வழிகாட்டி, புதிய பாடத்திட்டத்திற்கு. WhatsApp மூலம் ஆர்டர் செய்யுங்கள்."
+        "text": "தரம் 6 ஆசிரியர் வழிகாட்டி, 2027 புதிய பாடத்திட்டத்திற்கு. WhatsApp மூலம் ஆர்டர் செய்யுங்கள்."
       }
     ],
-    "emptyText": "The first Grade 6 guides are being added. WhatsApp us to ask which guides are ready."
+    "emptyText": "The first Grade 6 guides are being added. WhatsApp us to ask which guides are ready.",
+    "syllabus": "2027 new syllabus"
   },
   "delivery": {
     "_readme": "Delivery for Teachers' Guides only (Ruchini, 18 and 19 Dec 2026). Print orders never show a delivery price.",
@@ -87,144 +88,158 @@
       "grade": 6,
       "subject": "Mathematics",
       "medium": "sinhala",
-      "localTitle": "6 ශ්‍රේණිය : ගණිතය",
+      "localTitle": "6 ශ්‍රේණිය ගණිතය ගුරු අත් පොත - පළමුවන වාරය",
       "price": 600,
       "cover": "assets/books/grade-6-mathematics-sinhala-medium.jpeg",
       "images": [],
-      "description": "",
-      "updated": "2026-12-19"
+      "description": "A printed copy of the Grade 6 Mathematics teachers’ guide from the National Institute of Education (NIE), in Sinhala medium. This is the first term book, titled “Guru Ath Potha” (teachers’ handbook) on the cover. For Grade 6 maths teachers, tuition teachers and parents who want the 2027 new syllabus guide on paper instead of a phone screen.",
+      "localText": "6 ශ්‍රේණිය ගණිතය ගුරු මාර්ගෝපදේශය (ගුරු අත් පොත), පළමුවන වාරය. මුද්‍රිත පිටපතක්. WhatsApp කරලා order කරන්න, ලංකාවේ ඕනෑම තැනකට එවනවා.",
+      "updated": "2026-12-30"
     },
     {
       "slug": "grade-6-aqua-sinhala-medium",
       "grade": 6,
-      "subject": "Aqua",
+      "subject": "Aquatic Resources",
       "medium": "sinhala",
-      "localTitle": "6 ශ්‍රේණිය : ව්‍යවහාරික විද්‍යාව - ජලජ සම්පත් - ජල ගොමුවේ අසිරිය",
+      "localTitle": "6 ශ්‍රේණිය ගුරු මාර්ගෝපදේශය: ව්‍යවහාරික තාක්ෂණවේදය - ජලජ සම්පත් - ජල ගොමුවේ අසිරිය",
       "price": 250,
       "cover": "assets/books/grade-6-aqua-sinhala-medium.jpg",
       "images": [],
-      "description": "",
-      "updated": "2026-12-19"
+      "description": "“Jala Gomuwe Asiriya” is the Aquatic Resources guide in the Grade 6 Applied Technology series from the National Institute of Education (NIE). This is a printed copy in Sinhala medium for the 2027 new syllabus. It suits Grade 6 technology teachers who are preparing the aquatic resources lessons.",
+      "localText": "6 ශ්‍රේණිය ජලජ සම්පත් ගුරු මාර්ගෝපදේශය (ගුරු අත් පොත), “ජල ගොමුවේ අසිරිය”. මුද්‍රිත පිටපතක්. WhatsApp කරලා order කරන්න, ලංකාවේ ඕනෑම තැනකට එවනවා.",
+      "updated": "2026-12-30"
     },
     {
       "slug": "grade-6-coconut-industry-sinhala-medium",
       "grade": 6,
       "subject": "Coconut Industry",
       "medium": "sinhala",
-      "localTitle": "6 ශ්‍රේණිය : ව්‍යවහාරික විද්‍යාව -පොල් කර්මාන්තය",
+      "localTitle": "6 ශ්‍රේණිය ගුරු මාර්ගෝපදේශය: ව්‍යවහාරික තාක්ෂණවේදය - පොල් කර්මාන්තය - සුරකිමු පොල් තුරු මිතුරු",
       "price": 200,
       "cover": "assets/books/grade-6-coconut-industry-sinhala-medium.jpg",
       "images": [],
-      "description": "",
-      "updated": "2026-12-19"
+      "description": "The Coconut Industry teachers’ guide for Grade 6 Applied Technology, Sinhala medium, with the cover title “Surakimu Pol Thuru Mithuru”. We print the National Institute of Education (NIE) guide on paper, ready to keep on your desk while you plan lessons for the 2027 new syllabus. Teachers of the tea and aquatic resources guides can order all three together.",
+      "localText": "6 ශ්‍රේණිය පොල් කර්මාන්තය ගුරු මාර්ගෝපදේශය (ගුරු අත් පොත), “සුරකිමු පොල් තුරු මිතුරු”. මුද්‍රිත පිටපතක්. WhatsApp කරලා order කරන්න, ලංකාවේ ඕනෑම තැනකට එවනවා.",
+      "updated": "2026-12-30"
     },
     {
       "slug": "grade-6-electrical-sinhala-medium",
       "grade": 6,
-      "subject": "Electrical",
+      "subject": "Electrical and Electronic Technology",
       "medium": "sinhala",
-      "localTitle": "6 ශ්‍රේණිය : විදුලි හා ඉලෙක්ටොනික් තාක්ෂණවේදය - බැටරි රථයක්",
+      "title": "Electrical & Electronic Technology Teachers’ Guide, G6 Sinhala",
+      "localTitle": "6 ශ්‍රේණිය ගුරු මාර්ගෝපදේශය: ව්‍යවහාරික තාක්ෂණවේදය - විදුලි හා ඉලෙක්ට්‍රොනික තාක්ෂණවේදය - බැටරියෙන් ක්‍රියාකරන සැහැල්ලු රථයක් නිර්මාණය",
       "price": 250,
       "cover": "assets/books/grade-6-electrical-sinhala-medium.jpg",
       "images": [],
-      "description": "",
-      "updated": "2026-12-19"
+      "description": "The Electrical and Electronic Technology guide for Grade 6 Applied Technology, with a cover title about making a light car that runs on a battery. It is a printed copy of the Sinhala medium guide by the National Institute of Education (NIE) for the 2027 new syllabus. For technology teachers planning their electrical and electronic lessons.",
+      "localText": "6 ශ්‍රේණිය විදුලි හා ඉලෙක්ට්‍රොනික තාක්ෂණවේදය ගුරු මාර්ගෝපදේශය (ගුරු අත් පොත). මුද්‍රිත පිටපතක්. WhatsApp කරලා order කරන්න, ලංකාවේ ඕනෑම තැනකට එවනවා.",
+      "updated": "2026-12-30"
     },
     {
       "slug": "grade-6-tea-sinhala-medium",
       "grade": 6,
-      "subject": "Tea",
+      "subject": "Tea Industry",
       "medium": "sinhala",
-      "localTitle": "6 ශ්‍රේණිය : ව්‍යවහාරික තාක්ෂණවේදය - තේ කර්මාන්තය - කඳුකරයට ගොඩබැස්ස ආගන්තුකයා",
+      "localTitle": "6 ශ්‍රේණිය ගුරු මාර්ගෝපදේශය: ව්‍යවහාරික තාක්ෂණවේදය - තේ කර්මාන්තය - කඳුකරයට ගොඩ බැස්ස ආගන්තුකයා",
       "price": 250,
       "cover": "assets/books/grade-6-tea-sinhala-medium.jpeg",
       "images": [],
-      "description": "",
-      "updated": "2026-12-19"
+      "description": "A Sinhala medium guide to teaching the Tea Industry in Grade 6 Applied Technology. Its cover title, “Kandukarayata Goda Bessa Aganthukaya”, means the visitor who landed in the hill country. You get a printed copy of the National Institute of Education (NIE) guide for the 2027 new syllabus.",
+      "localText": "6 ශ්‍රේණිය තේ කර්මාන්තය ගුරු මාර්ගෝපදේශය (ගුරු අත් පොත), “කඳුකරයට ගොඩ බැස්ස ආගන්තුකයා”. මුද්‍රිත පිටපතක්. WhatsApp කරලා order කරන්න, ලංකාවේ ඕනෑම තැනකට එවනවා.",
+      "updated": "2026-12-30"
     },
     {
       "slug": "grade-6-civic-sinhala-medium",
       "grade": 6,
-      "subject": "Civic",
+      "subject": "Civic Education",
       "medium": "sinhala",
-      "localTitle": "6 ශ්‍රේණිය : පුරවැසි අධ්‍යාපනය - අපේ පාසල - 1 වාරය",
+      "localTitle": "6 ශ්‍රේණිය ගුරු මාර්ගෝපදේශය: පුරවැසි අධ්‍යාපනය - පළමු වාරය - අපේ පාසල",
       "price": 350,
       "cover": "assets/books/grade-6-civic-sinhala-medium.jpeg",
       "images": [],
-      "description": "",
-      "updated": "2026-12-19"
+      "description": "The first term Civic Education guide for Grade 6 is called “Ape Pasala” (Our School). This is a printed copy of the National Institute of Education (NIE) teachers’ guide in Sinhala medium. Order it for your first term civics lessons under the 2027 new syllabus.",
+      "localText": "6 ශ්‍රේණිය පුරවැසි අධ්‍යාපනය ගුරු මාර්ගෝපදේශය (ගුරු අත් පොත), පළමු වාරය, “අපේ පාසල”. මුද්‍රිත පිටපතක්. WhatsApp කරලා order කරන්න, ලංකාවේ ඕනෑම තැනකට එවනවා.",
+      "updated": "2026-12-30"
     },
     {
       "slug": "grade-6-buddhism-sinhala-medium",
       "grade": 6,
       "subject": "Buddhism",
       "medium": "sinhala",
-      "localTitle": "6 ශ්‍රේණිය : බුද්ධ ධර්මය - පළමු වාරය - මොඩියුල 1 සහ 2",
+      "localTitle": "6 ශ්‍රේණිය ගුරු මාර්ගෝපදේශය: බුද්ධ ධර්මය - පළමු වාරය - මොඩියුල අංක 1 සහ 2",
       "price": 350,
       "cover": "assets/books/grade-6-buddhism-sinhala-medium.jpeg",
       "images": [],
-      "description": "",
-      "updated": "2026-12-19"
+      "description": "Modules 1 and 2 of Grade 6 Buddhism (Buddha Dharmaya), both for the first term, in one teachers’ guide. The guide is part of Religion and Value Education in the 2027 new syllabus and is written in Sinhala. We sell printed copies of this National Institute of Education (NIE) guide to school and tuition teachers.",
+      "localText": "6 ශ්‍රේණිය බුද්ධ ධර්මය ගුරු මාර්ගෝපදේශය (ගුරු අත් පොත), පළමු වාරය, මොඩියුල 1 සහ 2. මුද්‍රිත පිටපතක්. WhatsApp කරලා order කරන්න, ලංකාවේ ඕනෑම තැනකට එවනවා.",
+      "updated": "2026-12-30"
     },
     {
       "slug": "grade-6-aqua-tamil-medium",
       "grade": 6,
-      "subject": "Aqua",
+      "subject": "Aquatic Resources",
       "medium": "tamil",
-      "localTitle": "தரம் 6 : பிரயோக தொழினுட்பவியல்: நீரியல் வளங்கள் - விந்தைமிகு நீர்",
+      "localTitle": "தரம் 6 ஆசிரியர் வழிகாட்டி: பிரயோக தொழினுட்பவியல் - நீரியல் வளங்கள் - விந்தைமிகு நீர்",
       "price": 250,
       "cover": "assets/books/rade-6-aqua-tamil-medium.jpg",
       "images": [],
-      "description": "",
-      "updated": "2026-12-19"
+      "description": "The Tamil medium guide to Aquatic Resources for Grade 6 Applied Technology, titled “Vinthaimigu Neer” (wondrous water). It is a printed copy of the National Institute of Education (NIE) teachers’ guide for the 2027 new syllabus. It suits teachers who prefer paper to a PDF on the phone, and we send it anywhere in Sri Lanka.",
+      "localText": "தரம் 6 நீரியல் வளங்கள் ஆசிரியர் வழிகாட்டி, “விந்தைமிகு நீர்”. அச்சிடப்பட்ட பிரதி. WhatsApp மூலம் ஆர்டர் செய்யுங்கள், இலங்கை முழுவதும் அனுப்புகிறோம்.",
+      "updated": "2026-12-30"
     },
     {
       "slug": "grade-6-coconut-industry-tamil-medium",
       "grade": 6,
       "subject": "Coconut Industry",
       "medium": "tamil",
-      "localTitle": "தரம் 6: பிரயோக தொழினுட்பவியல் - தெங்குக்கைதொழில் தென்னை மரங்களைக் காப்போம்",
+      "localTitle": "தரம் 6 ஆசிரியர் வழிகாட்டி: பிரயோகத் தொழிநுட்பவியல் - தெங்குக்கைதொழில் - தென்னை மரங்களைக் காப்போம்",
       "price": 250,
       "cover": "assets/books/grade-6-coconut-industry-tamil-medium.jpg",
       "images": [],
-      "description": "",
-      "updated": "2026-12-19"
+      "description": "“Let us protect coconut trees” is the message on the cover of this Tamil medium guide to the Coconut Industry. It belongs to Grade 6 Applied Technology in the 2027 new syllabus. You receive a printed copy of the National Institute of Education (NIE) guide, by post, by courier or by pickup in Navinna.",
+      "localText": "தரம் 6 தெங்குக்கைதொழில் ஆசிரியர் வழிகாட்டி, “தென்னை மரங்களைக் காப்போம்”. அச்சிடப்பட்ட பிரதி. WhatsApp மூலம் ஆர்டர் செய்யுங்கள், இலங்கை முழுவதும் அனுப்புகிறோம்.",
+      "updated": "2026-12-30"
     },
     {
       "slug": "grade-6-electrical-tamil-medium",
       "grade": 6,
-      "subject": "Electrical",
+      "subject": "Electrical and Electronic Technology",
       "medium": "tamil",
-      "localTitle": "தரம் 6 :பிரயோக தொழினுட்பவியல்: மின் இலத்திரனியல் தொழினுட்பவியல்  - பேட்டரி காரை வடிவமைத்தல்",
+      "title": "Electrical & Electronic Technology Teachers’ Guide, G6 Tamil",
+      "localTitle": "தரம் 6 ஆசிரியர் வழிகாட்டி: பிரயோக தொழினுட்பவியல் - மின் இலத்திரனியல் தொழினுட்பவியல் - பற்றரியில் இயங்கும் எளிய வாகனமொன்றை வடிவமைத்தல்",
       "price": 250,
       "cover": "assets/books/grade-6-electrical-tamil-medium.jpg",
       "images": [],
-      "description": "",
-      "updated": "2026-12-19"
+      "description": "“Designing a simple battery-powered vehicle” is the cover title of this Tamil medium guide to Electrical and Electronic Technology. It is part of Grade 6 Applied Technology for the 2027 new syllabus. This is a printed copy of the National Institute of Education (NIE) guide, for technology teachers in Tamil medium schools.",
+      "localText": "தரம் 6 மின் இலத்திரனியல் தொழினுட்பவியல் ஆசிரியர் வழிகாட்டி. அச்சிடப்பட்ட பிரதி. WhatsApp மூலம் ஆர்டர் செய்யுங்கள், இலங்கை முழுவதும் அனுப்புகிறோம்.",
+      "updated": "2026-12-30"
     },
     {
       "slug": "grade-6-tea-tamil-medium",
       "grade": 6,
-      "subject": "Tea",
+      "subject": "Tea Industry",
       "medium": "tamil",
-      "localTitle": "தரம் 6 - பிரயோக தொழினுட்பவியல் - தேயிலைத் கைத்தொழில் - மலைநாட்டுக்கு வந்து சேர்ந்த விருந்தாளி",
+      "localTitle": "தரம் 6 ஆசிரியர் வழிகாட்டி: பிரயோகத் தொழினுட்பவியல் - தேயிலைக் கைத்தொழில் - மலைநாட்டுக்கு வந்து சேர்ந்த விருந்தாளி",
       "price": 250,
       "cover": "assets/books/grade-6-tea-tamil-medium.jpg",
       "images": [],
-      "description": "",
-      "updated": "2026-12-19"
+      "description": "“The guest who came to the hill country” is the cover title of this Grade 6 Applied Technology guide to the Tea Industry. The book is in Tamil medium and follows the 2027 new syllabus. We print the National Institute of Education (NIE) guide in Navinna, Maharagama, and send it to teachers across the island.",
+      "localText": "தரம் 6 தேயிலைக் கைத்தொழில் ஆசிரியர் வழிகாட்டி, “மலைநாட்டுக்கு வந்து சேர்ந்த விருந்தாளி”. அச்சிடப்பட்ட பிரதி. WhatsApp மூலம் ஆர்டர் செய்யுங்கள், இலங்கை முழுவதும் அனுப்புகிறோம்.",
+      "updated": "2026-12-30"
     },
     {
       "slug": "grade-6-civic-tamil-medium",
       "grade": 6,
-      "subject": "Civic",
+      "subject": "Civic Education",
       "medium": "tamil",
-      "localTitle": "தரம் 6 - ஆசிரியர் வழிகாட்டி - குடியியற் கல்வி - எமது பாடசாலை",
+      "localTitle": "தரம் 6 ஆசிரியர் வழிகாட்டி: குடியியற் கல்வி - முதலாம் தவணை - எமது பாடசாலை",
       "price": 400,
       "cover": "assets/books/grade-6-civic-tamil-medium.jpeg",
       "images": [],
-      "description": "",
-      "updated": "2026-12-19"
+      "description": "“Emathu Paadasaalai” (Our School) is the first term Civic Education guide for Grade 6 in Tamil medium. We supply it as a printed copy of the National Institute of Education (NIE) teachers’ guide. It is for civics teachers starting the 2027 new syllabus, and for parents who want to follow the lessons at home.",
+      "localText": "தரம் 6 குடியியற் கல்வி ஆசிரியர் வழிகாட்டி, முதலாம் தவணை, “எமது பாடசாலை”. அச்சிடப்பட்ட பிரதி. WhatsApp மூலம் ஆர்டர் செய்யுங்கள், இலங்கை முழுவதும் அனுப்புகிறோம்.",
+      "updated": "2026-12-30"
     }
   ]
 }
