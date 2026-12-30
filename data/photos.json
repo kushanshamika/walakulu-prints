@@ -1,0 +1,62 @@
+{
+  "assets/books/grade-6-aqua-sinhala-medium.jpg": {
+    "sha1": "f598d3b050ec20c2d7b206133fa8f7920dea7c1f",
+    "small": "assets/books/grade-6-aqua-sinhala-medium-small.jpg",
+    "share": "assets/books/grade-6-aqua-sinhala-medium-share.jpg"
+  },
+  "assets/books/grade-6-aqua-tamil-medium.jpg": {
+    "sha1": "a08ef50c1a7fd33afec7c3959d3eb703d7dcb209",
+    "small": "assets/books/grade-6-aqua-tamil-medium-small.jpg",
+    "share": "assets/books/grade-6-aqua-tamil-medium-share.jpg"
+  },
+  "assets/books/grade-6-buddhism-sinhala-medium.jpeg": {
+    "sha1": "61a24b66060e336b465a63e553066c76ac264b2d",
+    "small": "assets/books/grade-6-buddhism-sinhala-medium-small.jpg",
+    "share": "assets/books/grade-6-buddhism-sinhala-medium-share.jpg"
+  },
+  "assets/books/grade-6-civic-sinhala-medium.jpeg": {
+    "sha1": "8fbb8091e56665e5e7daba0757556648a9bfd7d2",
+    "small": "assets/books/grade-6-civic-sinhala-medium-small.jpg",
+    "share": "assets/books/grade-6-civic-sinhala-medium-share.jpg"
+  },
+  "assets/books/grade-6-civic-tamil-medium.jpeg": {
+    "sha1": "98de01eabca605d3c8afce6e98a1d6d9bdc6dac0",
+    "small": "assets/books/grade-6-civic-tamil-medium-small.jpg",
+    "share": "assets/books/grade-6-civic-tamil-medium-share.jpg"
+  },
+  "assets/books/grade-6-coconut-industry-sinhala-medium.jpg": {
+    "sha1": "4f7828762709f7ca4ffd9cd8b37b011fd94b5dde",
+    "small": "assets/books/grade-6-coconut-industry-sinhala-medium-small.jpg",
+    "share": "assets/books/grade-6-coconut-industry-sinhala-medium-share.jpg"
+  },
+  "assets/books/grade-6-coconut-industry-tamil-medium.jpg": {
+    "sha1": "07ac1c96dd09ffa07bdcfb43477f42cccee13211",
+    "small": "assets/books/grade-6-coconut-industry-tamil-medium-small.jpg",
+    "share": "assets/books/grade-6-coconut-industry-tamil-medium-share.jpg"
+  },
+  "assets/books/grade-6-electrical-sinhala-medium.jpg": {
+    "sha1": "728d6aec1ea22a422ce80793e9dd3b164eb96142",
+    "small": "assets/books/grade-6-electrical-sinhala-medium-small.jpg",
+    "share": "assets/books/grade-6-electrical-sinhala-medium-share.jpg"
+  },
+  "assets/books/grade-6-electrical-tamil-medium.jpg": {
+    "sha1": "25b9e017bb3efe1b68cfc2e15683cd6dc8e9bd83",
+    "small": "assets/books/grade-6-electrical-tamil-medium-small.jpg",
+    "share": "assets/books/grade-6-electrical-tamil-medium-share.jpg"
+  },
+  "assets/books/grade-6-mathematics-sinhala-medium.jpeg": {
+    "sha1": "5c961867b66b5fd1a758f85cc42eb28f1701522e",
+    "small": "assets/books/grade-6-mathematics-sinhala-medium-small.jpg",
+    "share": "assets/books/grade-6-mathematics-sinhala-medium-share.jpg"
+  },
+  "assets/books/grade-6-tea-sinhala-medium.jpeg": {
+    "sha1": "6c822e54cebcd1981a103c28b2b5dabdd026029d",
+    "small": "assets/books/grade-6-tea-sinhala-medium-small.jpg",
+    "share": "assets/books/grade-6-tea-sinhala-medium-share.jpg"
+  },
+  "assets/books/grade-6-tea-tamil-medium.jpg": {
+    "sha1": "d5cb338098f3933c5683b7223b48a78168f4e7d5",
+    "small": "assets/books/grade-6-tea-tamil-medium-small.jpg",
+    "share": "assets/books/grade-6-tea-tamil-medium-share.jpg"
+  }
+}

@@ -29,7 +29,7 @@ Every book in `data/books.json` gets its own page at `/teachers-guides/<slug>/` 
 listing page `/teachers-guides/`, and both are added to `sitemap.xml`. While there are no books, the listing
 page says the guides are being added and is kept out of Google (`noindex`, not in the sitemap).
 
-**Add a book with one command** (you need Node.js installed; nothing else):
+**Add a book with one command** (you need Node.js 20.9 or newer; the first photo needs the internet once, to download the image tool):
 
 ```
 npm run add-book -- --subject "Mathematics" --medium sinhala --local-title "ගණිතය ගුරු මාර්ගෝපදේශ සංග්‍රහය"
@@ -46,6 +46,8 @@ npm run add-book -- --subject "Mathematics" --medium sinhala --price 1500 --cove
 - Without `--price` the page shows "Price: ask on WhatsApp". Without `--cover` it shows a yellow placeholder.
 - Photos (JPG, PNG or WebP; convert iPhone HEIC photos first) are copied into `assets/books/<slug>/`.
   Use portrait photos: covers are shown at A4 shape.
+- The command also makes each photo small enough for mobile data and makes the picture that WhatsApp and
+  Facebook show when someone shares the book's link. You can give it a photo straight from the phone.
 - `--description "..."` replaces the standard text. `--draft` hides a book, `--publish` shows it again.
 - `npm run add-book -- --list` shows all books; `npm run add-book -- --remove <slug>` deletes one.
 - Don't forget the `--` after `add-book`. Then commit and push the changed files as usual.
@@ -54,8 +56,11 @@ Optional fields you can add to a book in `data/books.json`: `title` (a shorter G
 and `localText` (one or two lines in Sinhala or Tamil under the description). `listing.syllabus` is the syllabus
 wording used on every book page.
 
+**Replaced a photo in `assets/books/` by hand?** Run `npm run shrink-photos`. It redoes only the photos that
+changed. Until you do, the page shows your full-size photo and its link shares the logo (`node build.js` reminds you).
+
 **Or edit the JSON yourself:** copy a book in `data/books.json`, change `slug`, `subject`, `medium` and the
-rest, then run `node build.js`. The delivery options and rates for books, the order steps and the listing page
+rest, then run `npm run shrink-photos` (it rebuilds the site too). The delivery options and rates for books, the order steps and the listing page
 text are in the same file.
 
 Each book's WhatsApp button opens a message that names the book, and it keeps the "(Found you on ...)" tag
@@ -77,6 +82,8 @@ when a price is set) and breadcrumbs follow the SEO Specialist's spec of 19 Dec 
 | `build.js` | Generates `index.html`, the local pages, the Teachers' Guide pages, `404.html`, `sitemap.xml`, `robots.txt`, `site.webmanifest` |
 | `data/books.json` | Teachers' Guide catalogue: books, book delivery rates, order steps |
 | `scripts/add-book.js` | The `npm run add-book` command |
+| `scripts/photos.js` | The `npm run shrink-photos` command: small photos and share pictures |
+| `data/photos.json` | Written by `scripts/photos.js`: which small copy belongs to which photo (don't edit) |
 | `assets/styles.css` | Design |
 | `assets/app.js` | Price calculator, and live sync with `site.json` |
 | `assets/*.png, og-image.jpg, favicon.ico` | Logo, icons and social share image made from your logo |
