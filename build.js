@@ -72,9 +72,10 @@ const bookTitle = (b) => {
   const t = `Grade ${b.grade} ${b.subject} Teachers’ Guide, ${medium(b).name} Medium`;
   return `${t} | ${B.name}`.length <= 60 ? `${t} | ${B.name}` : t;
 };
+const syllabus = (CAT && CAT.listing.syllabus) || 'new NIE syllabus';
 const bookDescription = (b) => {
   if (b.metaDescription) return b.metaDescription;
-  const base = `Printed Grade ${b.grade} ${b.subject} teachers’ guide, ${medium(b).name} medium, new NIE syllabus. ${hasPrice(b) ? money(b.price) + '.' : 'Ask the price on WhatsApp.'}`;
+  const base = `Printed Grade ${b.grade} ${b.subject} teachers’ guide, ${medium(b).name} medium, ${syllabus}. ${hasPrice(b) ? money(b.price) + '.' : 'Ask the price on WhatsApp.'}`;
   const long = `${base} Courier island-wide or pickup in ${B.area}.`;
   if (long.length <= 155) return long;
   const short = `${base} Island-wide delivery.`;
@@ -913,6 +914,7 @@ const renderBook = (b) => {
         '@type': 'Product',
         '@id': `${canonical}#product`,
         name,
+        ...(b.localTitle ? { alternateName: b.localTitle } : {}),
         description: bookText(b),
         category: 'Teachers’ guide',
         inLanguage: m.lang,
@@ -964,7 +966,7 @@ const renderBook = (b) => {
             <li><span>Grade</span><b>${esc(b.grade)}</b></li>
             <li><span>Subject</span><b>${esc(b.subject)}</b></li>
             <li><span>Medium</span><b>${esc(m.name)}</b></li>
-            <li><span>Syllabus</span><b>New NIE syllabus</b></li>
+            <li><span>Syllabus</span><b>${esc(syllabus.charAt(0).toUpperCase() + syllabus.slice(1))} (NIE)</b></li>
             <li><span>Delivery</span><b>From ${esc(money(Math.min(...CAT.delivery.options.flatMap((d) => (d.rates || []).map((r) => r.price)))))}, island-wide</b></li>
           </ul>
         </div>
@@ -976,6 +978,7 @@ const renderBook = (b) => {
     <div class="wrap narrow">
       <h2>About this guide</h2>
       ${String(bookText(b)).split(/\n\n+/).map((t) => `<p>${esc(t)}</p>`).join('\n      ')}
+      ${b.localText ? `<p lang="${esc(m.lang)}">${esc(b.localText)}</p>` : ''}
       ${notNie}
     </div>
   </section>

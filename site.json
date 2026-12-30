@@ -98,7 +98,7 @@
     "items": [
       {
         "slug": "printouts-maharagama",
-        "updated": "2026-12-19",
+        "updated": "2026-12-30",
         "nav": "Printouts in Maharagama",
         "title": "Printouts in Maharagama, Open 24 Hours | Walakulu Prints",
         "description": "Need printouts in Maharagama? WhatsApp your file to our 24/7 print shop in Navinna. A4 B/W LKR 5, colour LKR 15 a side, ready within 1 hour. Free pickup.",
@@ -125,8 +125,8 @@
           }
         ],
         "faq": [
+          { "q": "How much is a printout in Maharagama?", "a": "At Walakulu Prints, {address}, a printout costs {bw} per A4 side in black and white and {color} per A4 side in colour. A double-sided page counts as two sides, so 20 black and white sides cost {total:20bw}. We are open 24 hours a day, and urgent or late-night printouts cost the same." },
           { "q": "Where can I get printouts in Maharagama at night?", "a": "At Walakulu Prints in Navinna, Maharagama. We are open 24 hours a day, 365 days a year. WhatsApp your file to {phone} at any hour and it is ready within 1 hour." },
-          { "q": "How much is a printout in Maharagama?", "a": "A black and white A4 side is {bw} and a colour A4 side is {color}. A double-sided page counts as two sides. For example, 20 black and white sides cost {total:20bw}." },
           { "q": "Do I need to come to the shop to order printouts?", "a": "No. Send your files on WhatsApp, and we reply with the final bill. Pay by bank transfer, share the slip, then pick up free in Navinna or choose delivery." },
           { "q": "Can I send files for printing from my phone?", "a": "Yes. Forward the PDF, Word file or photos straight from WhatsApp on your phone, with the number of copies and whether you want black and white or colour." }
         ]

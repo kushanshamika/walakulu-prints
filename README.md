@@ -50,6 +50,10 @@ npm run add-book -- --subject "Mathematics" --medium sinhala --price 1500 --cove
 - `npm run add-book -- --list` shows all books; `npm run add-book -- --remove <slug>` deletes one.
 - Don't forget the `--` after `add-book`. Then commit and push the changed files as usual.
 
+Optional fields you can add to a book in `data/books.json`: `title` (a shorter Google title for long subject names)
+and `localText` (one or two lines in Sinhala or Tamil under the description). `listing.syllabus` is the syllabus
+wording used on every book page.
+
 **Or edit the JSON yourself:** copy a book in `data/books.json`, change `slug`, `subject`, `medium` and the
 rest, then run `node build.js`. The delivery options and rates for books, the order steps and the listing page
 text are in the same file.
