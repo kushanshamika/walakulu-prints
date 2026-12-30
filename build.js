@@ -11,6 +11,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const ROOT = __dirname;
 const S = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.json'), 'utf8'));
@@ -86,6 +87,22 @@ const bookText = (b) => b.description || `A printed copy of the National Institu
 const coverAlt = (b) => `Cover of the printed Grade ${b.grade} ${b.subject} teachers’ guide, ${medium(b).name} medium`;
 const pageAlt = (b, n) => `Inside page ${n} of the Grade ${b.grade} ${b.subject} teachers’ guide`;
 const bookImages = (b) => [b.cover, ...(b.images || [])].filter(Boolean);
+/* Small copies and share pictures made by scripts/photos.js. Ignored when the photo was replaced since, so an old cover never shows. */
+const PHOTOS_FILE = path.join(ROOT, 'data', 'photos.json');
+const PHOTOS = fs.existsSync(PHOTOS_FILE) ? JSON.parse(fs.readFileSync(PHOTOS_FILE, 'utf8')) : {};
+const onDisk = (p) => path.join(ROOT, p.replace(/^\//, ''));
+const photoCache = {};
+const photoInfo = (p) => {
+  if (!(p in photoCache)) {
+    const i = PHOTOS[p];
+    const fresh = i && fs.existsSync(onDisk(p)) && [i.small, i.share].filter(Boolean).every((f) => fs.existsSync(onDisk(f)))
+      && crypto.createHash('sha1').update(fs.readFileSync(onDisk(p))).digest('hex') === i.sha1;
+    if (!fresh && !/^https?:\/\//.test(p) && fs.existsSync(onDisk(p))) console.warn(`  ! ${p} is new or was replaced: run "npm run shrink-photos" to make its small copy and share picture`);
+    photoCache[p] = fresh ? i : {};
+  }
+  return photoCache[p];
+};
+const smallPhoto = (p) => photoInfo(p).small || p;
 const absAsset = (p) => (/^https?:\/\//.test(p) ? p : url(p));
 
 /* ---------- Structured data (schema.org JSON-LD) ---------- */
@@ -508,8 +525,9 @@ ${footer('')}
 const businessNode = jsonLd['@graph'][0];
 const websiteNode = jsonLd['@graph'][1];
 
-/* Shared <head> for every page other than the home page (absolute asset paths). */
-const subHead = ({ title, description, canonical, robots = 'index, follow, max-image-preview:large', ld }) => `<!DOCTYPE html>
+/* Shared <head> for every page other than the home page (absolute asset paths).
+   share: optional { src, alt } of a 1200x630 link preview picture; without it the page shares the logo. */
+const subHead = ({ title, description, canonical, robots = 'index, follow, max-image-preview:large', ld, share }) => `<!DOCTYPE html>
 <html lang="${esc(S.language)}">
 <head>
 <meta charset="utf-8">
@@ -526,10 +544,10 @@ ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ''}<meta nam
 <meta property="og:site_name" content="${esc(B.name)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-${canonical ? `<meta property="og:url" content="${esc(canonical)}">\n` : ''}<meta property="og:image" content="${esc(url('assets/og-image.jpg'))}">
+${canonical ? `<meta property="og:url" content="${esc(canonical)}">\n` : ''}<meta property="og:image" content="${esc(url(share ? share.src : 'assets/og-image.jpg'))}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(B.name)} logo">
+<meta property="og:image:alt" content="${esc(share ? share.alt : `${B.name} logo`)}">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -748,7 +766,7 @@ const notFound = subHead({ title: `Page not found | ${B.name}`, description: S.s
 /* ---------- Teachers' Guide pages ---------- */
 /* Portrait cover, or a Brand-style placeholder until Ruchini adds a photo. */
 const coverHtml = (b, { big = false, lazy = true } = {}) => b.cover
-  ? `<img src="/${esc(b.cover.replace(/^\//, ''))}" alt="${esc(coverAlt(b))}" width="600" height="848"${lazy ? ' loading="lazy"' : ''}${big ? ' id="g-main"' : ''}>`
+  ? `<img src="/${esc(smallPhoto(b.cover).replace(/^\//, ''))}" alt="${esc(coverAlt(b))}" width="600" height="848"${lazy ? ' loading="lazy"' : ''}${big ? ' id="g-main"' : ''}>`
   : `<div class="cover-ph${big ? ' cover-ph-lg' : ''}" role="img" aria-label="${esc(coverAlt(b))} (photo coming soon)">
             <span class="ph-grade">Grade ${esc(b.grade)}</span>
             <span class="ph-subject">${esc(b.subject)}</span>
@@ -942,7 +960,7 @@ const renderBook = (b) => {
       },
     ],
   };
-  return subHead({ title: bookTitle(b), description: bookDescription(b), canonical, ld }) + `
+  return subHead({ title: bookTitle(b), description: bookDescription(b), canonical, ld, share: b.cover && photoInfo(b.cover).share ? { src: photoInfo(b.cover).share, alt: coverAlt(b) } : null }) + `
 <main id="main">
   <section class="hero page-hero book-hero" id="top">
     <div class="wrap">
@@ -951,7 +969,7 @@ const renderBook = (b) => {
         <div class="gallery">
           <div class="gallery-main">${imgs.length ? `<img id="g-main" src="/${esc(imgs[0].replace(/^\//, ''))}" alt="${esc(b.cover ? coverAlt(b) : pageAlt(b, 1))}" width="600" height="848">` : coverHtml(b, { big: true, lazy: false })}</div>
           ${imgs.length > 1 ? `<ul class="gallery-thumbs" aria-label="More photos of this book">${imgs.map((src, n) => `
-            <li><button type="button" class="thumb${n === 0 ? ' is-on' : ''}" data-full="/${esc(src.replace(/^\//, ''))}" data-alt="${esc(b.cover ? (n === 0 ? coverAlt(b) : pageAlt(b, n)) : pageAlt(b, n + 1))}" aria-label="Show photo ${n + 1} of ${imgs.length}"><img src="/${esc(src.replace(/^\//, ''))}" alt="" width="120" height="170" loading="lazy"></button></li>`).join('')}
+            <li><button type="button" class="thumb${n === 0 ? ' is-on' : ''}" data-full="/${esc(src.replace(/^\//, ''))}" data-alt="${esc(b.cover ? (n === 0 ? coverAlt(b) : pageAlt(b, n)) : pageAlt(b, n + 1))}" aria-label="Show photo ${n + 1} of ${imgs.length}"><img src="/${esc(smallPhoto(src).replace(/^\//, ''))}" alt="" width="120" height="170" loading="lazy"></button></li>`).join('')}
           </ul>` : ''}
         </div>
         <div class="book-info">

@@ -8,11 +8,13 @@
  *   npm run add-book -- --remove grade-6-mathematics-sinhala-medium
  *
  * Running it again for the same grade, subject and medium updates that book (only the options you give change).
- * Photos are copied into assets/books/<slug>/. No packages needed (Node 16+).
+ * Photos are copied into assets/books/<slug>/ and made small for phones, with a share picture for WhatsApp and
+ * Facebook (scripts/photos.js, which downloads its image tool the first time).
  */
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { shrink } = require('./photos');
 
 const ROOT = path.join(__dirname, '..');
 const FILE = path.join(ROOT, 'data', 'books.json');
@@ -33,7 +35,7 @@ Options
   --description "..."       a few sentences about the book (a blank line starts a new paragraph)
   --slug my-book-url        set the web address yourself (default grade-6-<subject>-<medium>-medium)
   --draft / --publish       hide or show the book on the website
-  --no-build                only update data/books.json
+  --no-build                only update data/books.json and the photos
 
 Other commands
   --list                    show all books
@@ -138,4 +140,5 @@ save();
 console.log(`${isNew ? 'Added' : 'Updated'} ${book.slug} → /${data.listing.slug}/${book.slug}/`);
 if (!book.price) console.log('  (no price yet: the page shows "Price: ask on WhatsApp")');
 if (!book.cover) console.log('  (no cover yet: the page shows a yellow placeholder)');
-build();
+/* Skips photos that are already done, so changing only a price or text is instant. */
+shrink({ slugs: [book.slug] }).catch((e) => console.warn(`  ! Could not shrink the photos (${e.message}). They stay at full size.`)).then(build);
