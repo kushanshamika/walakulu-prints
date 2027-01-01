@@ -13,13 +13,15 @@ A one-page, SEO-focused static website. No framework and nothing to install.
 If you only upload a changed `site.json` without rebuilding, the live page still picks up the new prices,
 phone number and WhatsApp link when it loads. Run the build anyway, so Google sees the same values.
 
-## Local pages (Maharagama, Nugegoda, assignment printing)
+## Local pages (Maharagama, Nugegoda, assignment, low-cost and emergency printing)
 
 Each item under `pages.items` in `site.json` becomes its own page at `/<slug>/` (for example
 `/printouts-maharagama/`), with its own title, description, FAQ and schema, and is added to `sitemap.xml`
 and the "Printing near you" links. To add one, copy an item, change the slug and the text, and run
 `node build.js`. In the text, `{phone}`, `{bw}`, `{color}` and `{address}` are filled in from the
 values above, and `{total:20bw+1color}` becomes the price of 20 B/W sides plus 1 colour side.
+A section can also hold a list (`ul`) or a table (`table`), and a Sinhala FAQ needs `"lang": "si"`; copy them from
+the low-cost and emergency pages.
 
 `404.html` is shown for addresses that don't exist, so Google doesn't see copies of the home page.
 

@@ -38,7 +38,7 @@ const priceRange = `${fmt(Math.min(...P.items.map((i) => i.price)))} – ${fmt(M
 const PAGES = (S.pages && S.pages.items) || [];
 const pageUrl = (p) => url(`${p.slug}/`);
 const pagePath = (p) => `/${p.slug}/`;
-/* Fill {phone}, {bw}, {color}, {address} and {total:20bw+1color} from site.json values. */
+/* Fill {phone}, {bw}, {color}, {bwNum}, {colorNum}, {address} and {total:20bw+1color} from site.json values. */
 const fill = (t) => String(t)
   .replace(/\{total:([^}]+)\}/g, (_, expr) => fmt(expr.split('+').reduce((sum, part) => {
     const m = part.trim().match(/^(\d+)\s*(bw|color)$/);
@@ -48,7 +48,12 @@ const fill = (t) => String(t)
   .replace(/\{phone\}/g, C.phoneDisplay)
   .replace(/\{bw\}/g, fmt(price('bw').price))
   .replace(/\{color\}/g, fmt(price('color').price))
+  .replace(/\{bwNum\}/g, price('bw').price)
+  .replace(/\{colorNum\}/g, price('color').price)
   .replace(/\{address\}/g, `${B.street}, ${B.area}, ${B.city}`);
+
+/* A link to a local page, or just the text if that page was removed from site.json. */
+const pageLink = (slug, text) => (PAGES.some((p) => p.slug === slug) ? `<a href="/${esc(slug)}/">${esc(text)}</a>` : esc(text));
 
 /* ---------- Teachers' Guide catalogue (data/books.json) ---------- */
 const BOOKS_FILE = path.join(ROOT, 'data', 'books.json');
@@ -113,14 +118,15 @@ const jsonLd = {
       '@type': ['LocalBusiness', 'Store'],
       '@id': url('#business'),
       name: B.name,
-      description: S.seo.description,
+      description: fill(B.description || S.seo.description),
       url: url(),
       logo: url('assets/logo-square.png'),
       image: [url('assets/og-image.jpg'), url('assets/logo-square.png')],
       telephone: C.phoneIntl,
       priceRange,
       currenciesAccepted: P.currency,
-      paymentAccepted: 'Bank transfer',
+      paymentAccepted: B.paymentAccepted || 'Bank transfer',
+      ...(B.walkIn ? { publicAccess: true } : {}),
       address: {
         '@type': 'PostalAddress',
         streetAddress: `${B.street}, ${B.area}`,
@@ -315,7 +321,7 @@ ${header('')}
       <div class="hero-copy">
         <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Open now · ${esc(S.availability.headline)}</p>
         <h1>24/7 printing in ${esc(B.area)}, <span class="mark">${esc(B.city)}</span>, delivered your way.</h1>
-        <p class="lede">WhatsApp your documents, pay by bank transfer and pick up in ${esc(B.area)} — or get them delivered anywhere in ${esc(B.countryName)}. ${esc(S.availability.emergency)}</p>
+        <p class="lede">WhatsApp your documents, or walk in to our shop in ${esc(B.area)} and pay cash. Pick up free, or get them delivered anywhere in ${esc(B.countryName)}. ${esc(S.availability.emergency)}</p>
         <div class="cta-row">
           <a class="btn btn-dark btn-lg" href="${esc(waLink())}" target="_blank" rel="noopener" data-wa>${icon.wa}<span>Send documents on WhatsApp</span></a>
           <a class="btn btn-line btn-lg" href="tel:${esc(C.phoneIntl)}" data-tel>${icon.phone}<span data-bind="contact.phoneDisplay">${esc(C.phoneDisplay)}</span></a>
@@ -358,7 +364,7 @@ ${header('')}
       <div class="section-head">
         <p class="kicker">Prices</p>
         <h2 id="prices-h">A4 printing prices in ${esc(B.city)}</h2>
-        <p>${esc(P.note)} Same price at 3 pm or 3 am.</p>
+        <p>${esc(P.note)} Same price at 3 pm or 3 am. ${pageLink('low-cost-printouts-colombo', 'See what 10, 40 and 100 pages cost')}.</p>
       </div>
       <div class="price-grid">
         ${P.items.map((i) => `
@@ -447,7 +453,7 @@ ${header('')}
         <article class="card">
           <div class="card-icon">${icon.bolt}</div>
           <h3>Emergency prints welcome</h3>
-          <p>Deadline tonight? Exam tomorrow morning? Send it now — ${esc(S.availability.emergency.charAt(0).toLowerCase() + S.availability.emergency.slice(1))}</p>
+          <p>Deadline tonight? Exam tomorrow morning? Send it now — ${esc(S.availability.emergency.charAt(0).toLowerCase() + S.availability.emergency.slice(1))} ${pageLink('emergency-printing', 'How emergency printing works')}.</p>
         </article>
         <article class="card">
           <div class="card-icon">${icon.printer}</div>
@@ -474,6 +480,7 @@ ${header('')}
           ${C.facebook ? `<li>${icon.fb}<a href="${esc(C.facebook)}" target="_blank" rel="noopener">Facebook: ${esc(C.facebookDisplay || 'our Page')}</a></li>` : ''}
           ${C.tiktok ? `<li>${icon.tiktok}<a href="${esc(C.tiktok)}" target="_blank" rel="noopener">TikTok: ${esc(C.tiktokDisplay || 'our profile')}</a></li>` : ''}
           <li>${icon.clock}<span>Open 24 hours · 7 days · 365 days</span></li>
+          ${B.walkIn ? `<li>${icon.store}<span>${esc(B.walkIn)}</span></li>` : ''}
         </ul>
         ${areaLinks('')}
         <a class="btn btn-dark" href="${esc(B.mapUrl)}" target="_blank" rel="noopener">${icon.pin}<span>Get directions</span></a>
@@ -581,9 +588,19 @@ ${fab
 </html>
 `;
 
-const renderPage = (p) => {
+const sectionTable = (t) => `<div class="table-wrap"><table class="price-table">
+        <caption>${esc(fill(t.caption))}</caption>
+        <thead><tr>${t.head.map((h) => `<th scope="col">${esc(fill(h))}</th>`).join('')}</tr></thead>
+        <tbody>
+          ${t.rows.map((r) => `<tr>${r.map((c, n) => (n ? `<td>${esc(fill(c))}</td>` : `<th scope="row">${esc(fill(c))}</th>`)).join('')}</tr>`).join('\n          ')}
+        </tbody>
+      </table></div>`;
+const paras = (list) => (list || []).map((t) => `<p>${esc(fill(t))}</p>`).join('\n      ');
+
+const renderPage = (page) => {
+  const p = { ...page, title: fill(page.title), description: fill(page.description), h1: fill(page.h1) };
   const canonical = pageUrl(p);
-  const faq = (p.faq || []).map((f) => ({ q: fill(f.q), a: fill(f.a) }));
+  const faq = (p.faq || []).map((f) => ({ q: fill(f.q), a: fill(f.a), lang: f.lang }));
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -627,7 +644,7 @@ const renderPage = (p) => {
       ...(faq.length ? [{
         '@type': 'FAQPage',
         '@id': `${canonical}#faq`,
-        mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, ...(f.lang ? { inLanguage: f.lang } : {}), acceptedAnswer: { '@type': 'Answer', text: f.a } })),
       }] : []),
     ],
   };
@@ -652,7 +669,7 @@ const renderPage = (p) => {
     <div class="wrap narrow">
       ${(p.sections || []).map((sec) => `
       <h2>${esc(fill(sec.h2))}</h2>
-      ${sec.p.map((t) => `<p>${esc(fill(t))}</p>`).join('\n      ')}`).join('\n')}
+      ${[paras(sec.p), sec.ul ? `<ul>${sec.ul.map((t) => `<li>${esc(fill(t))}</li>`).join('')}</ul>` : '', sec.table ? sectionTable(sec.table) : '', paras(sec.after)].filter(Boolean).join('\n      ')}`).join('\n')}
     </div>
   </section>
 
@@ -726,7 +743,7 @@ const renderPage = (p) => {
       </div>
       <div class="faq">
         ${faq.map((f, n) => `
-        <details${n === 0 ? ' open' : ''}>
+        <details${n === 0 ? ' open' : ''}${f.lang ? ` lang="${esc(f.lang)}"` : ''}>
           <summary><h3>${esc(f.q)}</h3></summary>
           <p>${esc(f.a)}</p>
         </details>`).join('')}
