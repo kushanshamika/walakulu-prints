@@ -5,7 +5,8 @@
  * Reads site.json (the single source of truth) and data/books.json, and writes:
  *   index.html, one <slug>/index.html per local page (site.json → pages.items),
  *   teachers-guides/index.html and one teachers-guides/<slug>/index.html per book,
- *   404.html, sitemap.xml, robots.txt, site.webmanifest
+ *   return-policy/index.html (site.json → returnPolicy),
+ *   404.html, sitemap.xml, robots.txt, site.webmanifest and the IndexNow key file <key>.txt
  *
  * Usage:  node build.js        (no dependencies needed, Node 16+)
  */
@@ -54,6 +55,9 @@ const fill = (t) => String(t)
 
 /* A link to a local page, or just the text if that page was removed from site.json. */
 const pageLink = (slug, text) => (PAGES.some((p) => p.slug === slug) ? `<a href="/${esc(slug)}/">${esc(text)}</a>` : esc(text));
+
+/* ---------- Return policy (site.json → returnPolicy) ---------- */
+const RP = S.returnPolicy || null;
 
 /* ---------- Teachers' Guide catalogue (data/books.json) ---------- */
 const BOOKS_FILE = path.join(ROOT, 'data', 'books.json');
@@ -127,6 +131,7 @@ const jsonLd = {
       currenciesAccepted: P.currency,
       paymentAccepted: B.paymentAccepted || 'Bank transfer',
       ...(B.walkIn ? { publicAccess: true } : {}),
+      ...(RP ? { hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', '@id': url(`${RP.slug}/#policy`), merchantReturnLink: pageUrl(RP) } } : {}),
       address: {
         '@type': 'PostalAddress',
         streetAddress: `${B.street}, ${B.area}`,
@@ -257,7 +262,7 @@ const footer = (base) => `<footer class="site-footer">
     <p><a href="${esc(listPath)}">Grade 6 ${esc(CAT.listing.nav)}</a></p>
   </div>` : ''}
   <div class="wrap foot-base">
-    <p>© <span id="year">${new Date().getFullYear()}</span> ${esc(B.name)}, ${esc(B.city)}.</p>
+    <p>© <span id="year">${new Date().getFullYear()}</span> ${esc(B.name)}, ${esc(B.city)}.${RP ? ` <a class="foot-policy" href="${esc(pagePath(RP))}">${esc(RP.nav)}</a>` : ''}</p>
   </div>
 </footer>`;
 /* "Printing near you" links to the local pages; current = slug of the page being built. */
@@ -595,7 +600,15 @@ const sectionTable = (t) => `<div class="table-wrap"><table class="price-table">
           ${t.rows.map((r) => `<tr>${r.map((c, n) => (n ? `<td>${esc(fill(c))}</td>` : `<th scope="row">${esc(fill(c))}</th>`)).join('')}</tr>`).join('\n          ')}
         </tbody>
       </table></div>`;
-const paras = (list) => (list || []).map((t) => `<p>${esc(fill(t))}</p>`).join('\n      ');
+const paras = (list, attr = '') => (list || []).map((t) => `<p${attr}>${esc(fill(t))}</p>`).join('\n      ');
+/* One text section: h2, p, ul, ol, table, after. Optional lang, e.g. "si". */
+const sectionHtml = (sec) => {
+  const attr = sec.lang ? ` lang="${esc(sec.lang)}"` : '';
+  const list = (tag, items) => (items ? `<${tag}${attr}>${items.map((t) => `<li>${esc(fill(t))}</li>`).join('')}</${tag}>` : '');
+  return `
+      <h2${attr}>${esc(fill(sec.h2))}</h2>
+      ${[paras(sec.p, attr), list('ul', sec.ul), list('ol', sec.ol), sec.table ? sectionTable(sec.table) : '', paras(sec.after, attr)].filter(Boolean).join('\n      ')}`;
+};
 
 const renderPage = (page) => {
   const p = { ...page, title: fill(page.title), description: fill(page.description), h1: fill(page.h1) };
@@ -667,9 +680,7 @@ const renderPage = (page) => {
 
   <section class="section page-copy">
     <div class="wrap narrow">
-      ${(p.sections || []).map((sec) => `
-      <h2>${esc(fill(sec.h2))}</h2>
-      ${[paras(sec.p), sec.ul ? `<ul>${sec.ul.map((t) => `<li>${esc(fill(t))}</li>`).join('')}</ul>` : '', sec.table ? sectionTable(sec.table) : '', paras(sec.after)].filter(Boolean).join('\n      ')}`).join('\n')}
+      ${(p.sections || []).map(sectionHtml).join('\n')}
     </div>
   </section>
 
@@ -757,6 +768,59 @@ const renderPage = (page) => {
       <h2>Got something to print? Send it now.</h2>
       <p>We reply around the clock — ${esc(S.availability.headline)}.</p>
       <a class="btn btn-dark btn-lg" href="${esc(waLink())}" target="_blank" rel="noopener" data-wa>${icon.wa}<span>WhatsApp ${esc(C.phoneDisplay)}</span></a>
+    </div>
+  </section>
+</main>
+` + subTail();
+};
+
+/* /return-policy/: one policy for everything the shop sells. */
+const renderReturnPolicy = () => {
+  const canonical = pageUrl(RP);
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      businessNode,
+      websiteNode,
+      {
+        '@type': 'WebPage',
+        '@id': `${canonical}#webpage`,
+        url: canonical,
+        name: RP.title,
+        description: RP.description,
+        inLanguage: S.language,
+        isPartOf: { '@id': url('#website') },
+        about: { '@id': `${canonical}#policy` },
+        breadcrumb: { '@id': `${canonical}#breadcrumb` },
+        dateModified: RP.updated || today,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonical}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: url() },
+          { '@type': 'ListItem', position: 2, name: RP.nav, item: canonical },
+        ],
+      },
+    ],
+  };
+  return subHead({ title: RP.title, description: RP.description, canonical, ld }) + `
+<main id="main">
+  <section class="hero page-hero" id="top">
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">${esc(RP.nav)}</span></nav>
+      <h1>${esc(RP.h1)}</h1>
+      <p class="lede">${esc(fill(RP.lede))}</p>
+      <div class="cta-row">
+        <a class="btn btn-dark btn-lg" href="${esc(waLink(RP.reportMessage))}" target="_blank" rel="noopener" data-wa-msg="${escMsg(RP.reportMessage)}">${icon.wa}<span>${esc(RP.reportLabel)}</span></a>
+        <a class="btn btn-line btn-lg" href="tel:${esc(C.phoneIntl)}" data-tel>${icon.phone}<span data-bind="contact.phoneDisplay">${esc(C.phoneDisplay)}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section page-copy">
+    <div class="wrap narrow">
+      ${RP.sections.map(sectionHtml).join('\n')}
     </div>
   </section>
 </main>
@@ -1003,6 +1067,7 @@ const renderBook = (b) => {
             <li><span>Medium</span><b>${esc(m.name)}</b></li>
             <li><span>Syllabus</span><b>${esc(syllabus.charAt(0).toUpperCase() + syllabus.slice(1))} (NIE)</b></li>
             <li><span>Delivery</span><b>From ${esc(money(Math.min(...CAT.delivery.options.flatMap((d) => (d.rates || []).map((r) => r.price)))))}, island-wide</b></li>
+            ${RP ? `<li><span>Returns</span><b><a href="${esc(pagePath(RP))}">Return and exchange policy</a></b></li>` : ''}
           </ul>
         </div>
       </div>
@@ -1062,7 +1127,16 @@ PAGES.forEach((p) => {
   fs.mkdirSync(path.join(ROOT, p.slug), { recursive: true });
   write(`${p.slug}/index.html`, renderPage(p));
 });
+if (RP) {
+  fs.mkdirSync(path.join(ROOT, RP.slug), { recursive: true });
+  write(`${RP.slug}/index.html`, renderReturnPolicy());
+}
 write('404.html', notFound);
+/* IndexNow key file: Bing reads it to check that npm run indexnow comes from this site. */
+if (S.indexNow && S.indexNow.key) {
+  if (!/^[A-Za-z0-9-]{8,128}$/.test(S.indexNow.key)) throw new Error('indexNow.key must be 8 to 128 letters, numbers or dashes');
+  write(`${S.indexNow.key}.txt`, S.indexNow.key);
+}
 if (CAT) {
   /* Rebuild the catalogue folder from scratch, so a removed book's page disappears too. */
   const dir = path.join(ROOT, CAT.listing.slug);
@@ -1091,7 +1165,8 @@ const bookUrls = CAT && BOOKS.length ? [
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${esc(url())}</loc><lastmod>${S.seo.lastmod || today}</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-${[...PAGES.map((p) => `  <url><loc>${esc(pageUrl(p))}</loc><lastmod>${p.updated || today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`), ...bookUrls].join('\n')}
+${[...PAGES.map((p) => `  <url><loc>${esc(pageUrl(p))}</loc><lastmod>${p.updated || today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`), ...bookUrls,
+  ...(RP ? [`  <url><loc>${esc(pageUrl(RP))}</loc><lastmod>${RP.updated || today}</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>`] : [])].join('\n')}
 </urlset>
 `);
 write('site.webmanifest', JSON.stringify({

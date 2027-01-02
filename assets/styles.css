@@ -171,6 +171,7 @@ p { margin: 0 0 1em; }
 .site-footer a { color: #fff; }
 .foot-base { border-top: 1px solid #333; margin-top: 40px; padding-top: 22px; font-size: .88rem; }
 .foot-base p { margin: 0; }
+.foot-policy { display: inline-block; padding: 8px 0; margin-left: 14px; }
 
 /* Floating WhatsApp order button: round on desktop, a full-width sticky bar on phones */
 .fab { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 62px; height: 62px; border-radius: 50%; background: #25D366; color: #fff; display: grid; place-items: center; border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: transform .15s; }
@@ -188,7 +189,7 @@ p { margin: 0 0 1em; }
 .page-copy h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-top: 1.4em; }
 .page-copy h2:first-child { margin-top: 0; }
 .page-copy p { font-size: 1.08rem; max-width: 40em; }
-.page-copy ul { font-size: 1.08rem; max-width: 40em; padding-left: 1.3em; }
+.page-copy ul, .page-copy ol { font-size: 1.08rem; max-width: 40em; padding-left: 1.3em; }
 .page-copy li { margin-bottom: .45em; }
 .table-wrap { overflow-x: auto; margin: 1.2em 0; }
 .price-table { width: 100%; border-collapse: collapse; background: #fff; border: 2px solid #111; }
