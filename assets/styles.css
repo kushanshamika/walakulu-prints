@@ -188,6 +188,15 @@ p { margin: 0 0 1em; }
 .page-copy h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-top: 1.4em; }
 .page-copy h2:first-child { margin-top: 0; }
 .page-copy p { font-size: 1.08rem; max-width: 40em; }
+.page-copy ul { font-size: 1.08rem; max-width: 40em; padding-left: 1.3em; }
+.page-copy li { margin-bottom: .45em; }
+.table-wrap { overflow-x: auto; margin: 1.2em 0; }
+.price-table { width: 100%; border-collapse: collapse; background: #fff; border: 2px solid #111; }
+.price-table caption { text-align: left; font-weight: 700; padding-bottom: 10px; }
+.price-table th, .price-table td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid #ccc; }
+.price-table thead th { background: #FFDE59; border-bottom: 2px solid #111; }
+.price-table tbody th { font-weight: 500; }
+.price-table td:last-child, .price-table th:last-child { text-align: right; white-space: nowrap; font-weight: 800; }
 .area-links { font-weight: 600; line-height: 1.9; margin: 0 0 24px; }
 .area-links a { text-decoration-thickness: 2px; text-underline-offset: 3px; white-space: nowrap; }
 .faq + .area-links { margin-top: 32px; }
