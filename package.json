@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node build.js",
     "add-book": "node scripts/add-book.js",
-    "shrink-photos": "node scripts/photos.js"
+    "shrink-photos": "node scripts/photos.js",
+    "indexnow": "node scripts/indexnow.js"
   }
 }

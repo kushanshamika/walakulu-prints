@@ -308,6 +308,70 @@
     ]
   },
 
+  "returnPolicy": {
+    "_readme": "The /return-policy/ page, linked from every footer and every book page. Keep it the same as the 'Returns and exchanges' row on the marketing board. {phone} is filled in from the values above. A section can have p (paragraphs), ul (bullets), ol (numbered steps), after (paragraphs below the list) and \"lang\": \"si\" for Sinhala.",
+    "slug": "return-policy",
+    "updated": "2027-01-02",
+    "nav": "Return policy",
+    "title": "Return and Exchange Policy | Walakulu Prints",
+    "description": "Misprint, damaged page or wrong order? Send a photo on WhatsApp within 7 days for a free reprint or exchange. Covers all prints and books we sell.",
+    "h1": "Return and exchange policy",
+    "lede": "Something wrong with your prints or your book? Send us a photo on WhatsApp within 7 days of pickup or delivery. If we made the mistake, we fix it free and pay the delivery.",
+    "reportLabel": "Report a problem on WhatsApp",
+    "reportMessage": "Hi Walakulu Prints! There is a problem with my order.\n• What is wrong: \n• Date of pickup or delivery: \nI'll send a photo now.",
+    "sections": [
+      {
+        "h2": "What this policy covers",
+        "p": ["It covers everything we sell: printouts and books. We accept exchanges. We accept returns only for defective products."]
+      },
+      {
+        "h2": "Prints",
+        "p": ["We reprint or exchange your order free, and we pay the delivery, if:"],
+        "ul": ["there is a misprint", "pages are missing or damaged", "you received the wrong order"],
+        "after": ["If you change your mind, we can't take back prints made from your own file."]
+      },
+      {
+        "h2": "Books",
+        "p": [
+          "If a book has a misprint, has missing or damaged pages, or is not the one you ordered, we reprint or exchange it free and pay the delivery.",
+          "You can also exchange a book for another title within 7 days of pickup or delivery, if it is unused and unmarked. In that case you pay the delivery and any price difference."
+        ]
+      },
+      {
+        "h2": "How to report a problem",
+        "ol": [
+          "Take a photo that shows the problem.",
+          "Send it on WhatsApp to {phone} within 7 days of pickup or delivery.",
+          "Tell us what is wrong, so we can arrange the reprint or exchange."
+        ]
+      },
+      {
+        "h2": "Refunds",
+        "p": [
+          "If we can't fix the problem with a reprint or an exchange, we refund you within 5 working days.",
+          "Nothing in this policy reduces your legal rights as a customer."
+        ]
+      },
+      {
+        "h2": "සිංහලෙන් කෙටියෙන්",
+        "lang": "si",
+        "ul": [
+          "Print එකේ වැරැද්දක්, අඩු පිටු, හානි වූ පිටු හෝ වැරදි order එකක් නම්, ලැබුණු දින සිට දින 7ක් ඇතුළත photo එකක් {phone} අංකයට WhatsApp කරන්න.",
+          "අපි නොමිලේ ආයෙත් print කර දෙනවා, නැත්නම් මාරු කර දෙනවා. Delivery ගාස්තුවත් අපි ගෙවනවා.",
+          "එහෙම හදලා දෙන්න බැරි නම්, වැඩ කරන දින 5ක් ඇතුළත මුදල් ආපසු දෙනවා.",
+          "පාවිච්චි නොකළ, කිසිවක් ලියා නැති පොතක් දින 7ක් ඇතුළත වෙනත් පොතකට මාරු කරගන්න පුළුවන්. එතකොට delivery ගාස්තුවයි මිලේ වෙනසයි ගෙවන්න ඕනේ ඔබයි.",
+          "ආපසු භාර ගන්නේ දෝෂ සහිත භාණ්ඩ විතරයි. ඔබේම file එකකින් print කළ දේවල්, අදහස වෙනස් වුණා කියලා ආපසු ගන්නේ නෑ.",
+          "මේ ප්‍රතිපත්තියෙන් ඔබේ නීතිමය අයිතිවාසිකම් අඩු වෙන්නේ නෑ."
+        ]
+      }
+    ]
+  },
+
+  "indexNow": {
+    "_readme": "Lets npm run indexnow tell Bing about new pages. The key is public on purpose (it is not a password): node build.js writes it to <key>.txt, which Bing checks.",
+    "key": "df1317f69be6e058b0143de62435a35e"
+  },
+
   "seo": {
     "lastmod": "2027-01-02",
     "title": "24 Hour Printing in Maharagama & Navinna | Walakulu Prints",

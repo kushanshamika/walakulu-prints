@@ -69,6 +69,35 @@ Each book's WhatsApp button opens a message that names the book, and it keeps th
 when the visitor came from a `?src=` link. The page title, description, Product schema (with an Offer only
 when a price is set) and breadcrumbs follow the SEO Specialist's spec of 19 Dec 2026.
 
+## Return policy
+
+The page `/return-policy/` comes from `returnPolicy` in `site.json` and covers prints and books. Every footer and
+every book page links to it, and it is in `sitemap.xml` and in the business details Google reads. If the policy
+changes, edit the English sections and the Sinhala section together, set `updated` to today's date and run
+`node build.js`.
+
+## Tell Bing about new pages (IndexNow)
+
+IndexNow is a free way to tell Bing about new pages instead of waiting for it to find them. AI assistants may use
+Bing's results. After a pull request is merged and the website has updated (wait a few minutes), run this in the
+project folder:
+
+```
+npm run indexnow
+```
+
+It reads the live `sitemap.xml` and sends its addresses to IndexNow, which passes them to Bing and some other
+search engines. Google is not one of them, so keep using Search Console for Google. You need Node.js 18 or newer.
+
+- **First time:** run it as above, to send every page.
+- **After that:** send only what changed, because IndexNow asks sites not to resend unchanged pages:
+  `npm run indexnow -- --since 2027-01-09` sends the pages whose sitemap date is that day or later.
+- `npm run indexnow -- --dry-run` shows the list from your own copy and sends nothing. It also works with `--since`.
+- "Sent" means the addresses were received. Bing still decides if and when to show a page.
+
+Bing checks that the request is ours by reading a small key file, `<key>.txt`, which `node build.js` writes from
+`indexNow.key` in `site.json`. The key is meant to be public. Don't delete the file.
+
 ## Before going live
 
 - Set `siteUrl` in `site.json` to your real domain, then rebuild. It is used for the canonical URL,
@@ -81,10 +110,11 @@ when a price is set) and breadcrumbs follow the SEO Specialist's spec of 19 Dec 
 | File | Purpose |
 |---|---|
 | `site.json` | All business data (the only file you normally edit) |
-| `build.js` | Generates `index.html`, the local pages, the Teachers' Guide pages, `404.html`, `sitemap.xml`, `robots.txt`, `site.webmanifest` |
+| `build.js` | Generates `index.html`, the local pages, the Teachers' Guide pages, `return-policy/`, `404.html`, `sitemap.xml`, `robots.txt`, `site.webmanifest`, the IndexNow key file |
 | `data/books.json` | Teachers' Guide catalogue: books, book delivery rates, order steps |
 | `scripts/add-book.js` | The `npm run add-book` command |
 | `scripts/photos.js` | The `npm run shrink-photos` command: small photos and share pictures |
+| `scripts/indexnow.js` | The `npm run indexnow` command: tells Bing about new pages |
 | `data/photos.json` | Written by `scripts/photos.js`: which small copy belongs to which photo (don't edit) |
 | `assets/styles.css` | Design |
 | `assets/app.js` | Price calculator, and live sync with `site.json` |
